@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 791.66 791.66" role="img" aria-label="VisualSoft Global">
+<defs><clipPath id="favicon-corners"><rect width="727.66" height="694.81" rx="44" /></clipPath></defs>
+<g transform="translate(0 16.425)" clip-path="url(#favicon-corners)">
+<!-- An opaque underlay prevents antialiasing seams between the adjoining facets. -->
+<rect width="727.66" height="694.81" fill="#95d5ff" />
+<polygon fill="#2d6aff" points="214.66 0 363.83 121.34 363.83 453.75 214.66 453.75 214.66 282.05 0 282.05 0 0 214.66 0" />
+<polygon fill="#b7e4ff" points="0 694.81 214.66 694.81 214.66 453.75 0 282.05 0 694.81" />
+<polygon fill="#78c6ff" points="214.66 694.81 363.83 694.81 363.83 569.98 214.66 453.75 214.66 694.81" />
+<polygon fill="#56abff" points="214.66 453.75 363.83 453.75 363.83 569.98 214.66 453.75" />
+<polygon fill="#95d5ff" points="0 282.05 214.66 453.75 214.66 282.05 0 282.05" />
+<polygon fill="#4091ff" points="214.66 0 363.83 121.34 363.83 0 214.66 0" />
+<polygon fill="#52b7ff" points="513 0 363.83 121.34 363.83 453.75 513 453.75 513 282.05 727.66 282.05 727.66 0 513 0" />
+<polygon fill="#d8f3ff" points="727.66 694.81 513 694.81 513 453.75 727.66 282.05 727.66 694.81" />
+<polygon fill="#b7e4ff" points="513 694.81 363.83 694.81 363.83 569.98 513 453.75 513 694.81" />
+<polygon fill="#8bc6ff" points="513 453.75 363.83 453.75 363.83 569.98 513 453.75" />
+<polygon fill="#95d5ff" points="727.66 282.05 513 453.75 513 282.05 727.66 282.05" />
+<polygon fill="#95d5ff" points="513 0 363.83 121.34 363.83 0 513 0" />
+</g>
+</svg>

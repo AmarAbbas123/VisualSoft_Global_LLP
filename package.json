@@ -1,0 +1,37 @@
+{
+  "name": "visualsoft-global-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VisualSoft Global - Official Website with Connected Digital Capabilities",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3001",
+    "prebuild": "node scripts/prebuild.js",
+    "build": "next build --webpack",
+    "start": "next start -p 3001",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.1",
+    "clsx": "^2.1.1",
+    "gsap": "^3.12.5",
+    "lucide-react": "^0.453.0",
+    "next": "^16.4.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.5.4",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.169.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "postcss": "^8.5.32"
+  }
+}
