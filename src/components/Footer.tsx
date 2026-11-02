@@ -157,7 +157,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-2 flex flex-col items-start justify-between gap-4 border-t border-neutral-800/80 pt-6 text-xs font-light text-neutral-300 sm:flex-row sm:items-center">
           <div className="flex items-center gap-1">
-            <span>© {new Date().getFullYear()} VisualSoft Global Ltd. All Rights Reserved.</span>
+            <span>© {new Date().getFullYear()} VisualSoft Global LLP. All Rights Reserved.</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-[#B7E4FF] transition-colors">
