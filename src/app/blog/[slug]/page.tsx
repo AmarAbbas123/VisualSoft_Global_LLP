@@ -1,6 +1,15 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPageContent, getDirectorySlugs } from "@/lib/html-content";
+import {
+  buildWpPostMetadata,
+  isDefaultWpSamplePost,
+  renderWpArticleHtml,
+  safeGetWpPostBySlug,
+  safeGetWpPosts,
+} from "@/lib/wordpress";
+
+export const revalidate = 60;
 
 interface Props {
   params: Promise<{
@@ -9,12 +18,22 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const slugs = getDirectorySlugs("blog");
-  return slugs.map((slug) => ({ slug }));
+  const localSlugs = getDirectorySlugs("blog");
+  const wpPosts = await safeGetWpPosts({ perPage: 100 });
+  const allSlugs = new Set([
+    ...localSlugs,
+    ...wpPosts.filter((p) => !isDefaultWpSamplePost(p)).map((p) => p.slug),
+  ]);
+  return Array.from(allSlugs).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const wpPost = await safeGetWpPostBySlug(slug);
+  if (wpPost && !isDefaultWpSamplePost(wpPost)) {
+    return buildWpPostMetadata(wpPost);
+  }
+
   const data = getPageContent(`blog/${slug}`);
   return {
     title: data.title,
@@ -24,8 +43,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
+  const wpPost = await safeGetWpPostBySlug(slug);
+
+  if (wpPost && !isDefaultWpSamplePost(wpPost)) {
+    return (
+      <main
+        id="main-content"
+        className="site-main flex-grow w-full pt-28 pb-20"
+        dangerouslySetInnerHTML={{
+          __html: renderWpArticleHtml(wpPost, { label: "Blog", href: "/blog" }),
+        }}
+      />
+    );
+  }
+
   const data = getPageContent(`blog/${slug}`);
   if (!data || data.title.includes("Page Not Found")) {
+    if (wpPost) {
+      return (
+        <main
+          id="main-content"
+          className="site-main flex-grow w-full pt-28 pb-20"
+          dangerouslySetInnerHTML={{
+            __html: renderWpArticleHtml(wpPost, { label: "Blog", href: "/blog" }),
+          }}
+        />
+      );
+    }
     notFound();
   }
 
@@ -37,4 +81,3 @@ export default async function BlogDetailPage({ params }: Props) {
     />
   );
 }
-

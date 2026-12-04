@@ -2,11 +2,12 @@
  * Headless WordPress client for Next.js (supports both WP REST API and WPGraphQL).
  *
  * Configure WORDPRESS_API_URL in .env.local (local) and Vercel Environment Variables (production):
- * - REST API:  https://cms.visualsoft-inc.com/wp-json
- * - WPGraphQL: https://cms.visualsoft-inc.com/graphql
+ * - REST API:  https://grassy-dimgray-tapir-06.hostingersite.com/wp-json
+ * - WPGraphQL: https://grassy-dimgray-tapir-06.hostingersite.com/graphql
  */
 
-const DEFAULT_WP_API_URL = "https://cms.visualsoft-inc.com/wp-json";
+const DEFAULT_WP_API_URL =
+  "https://grassy-dimgray-tapir-06.hostingersite.com/wp-json";
 
 export function getWordPressApiUrl(): string {
   return (process.env.WORDPRESS_API_URL || DEFAULT_WP_API_URL).replace(/\/+$/, "");
@@ -18,6 +19,21 @@ export function isGraphQLEndpoint(url = getWordPressApiUrl()): boolean {
 
 export interface WPRenderedField {
   rendered: string;
+}
+
+export interface WPTerm {
+  id: number;
+  name: string;
+  slug: string;
+  taxonomy?: string;
+}
+
+export interface WPYoastHeadJson {
+  title?: string;
+  description?: string;
+  og_title?: string;
+  og_description?: string;
+  og_image?: Array<{ url: string; width?: number; height?: number }>;
 }
 
 export interface WPPost {
@@ -34,6 +50,7 @@ export interface WPPost {
   categories?: number[];
   tags?: number[];
   acf?: Record<string, unknown>;
+  yoast_head_json?: WPYoastHeadJson;
   _embedded?: {
     "wp:featuredmedia"?: Array<{
       id: number;
@@ -41,6 +58,7 @@ export interface WPPost {
       alt_text?: string;
       media_details?: { width?: number; height?: number };
     }>;
+    "wp:term"?: WPTerm[][];
     author?: Array<{
       id: number;
       name: string;
@@ -61,6 +79,7 @@ export interface WPPage {
   excerpt: WPRenderedField;
   featured_media: number;
   acf?: Record<string, unknown>;
+  yoast_head_json?: WPYoastHeadJson;
   _embedded?: WPPost["_embedded"];
 }
 
@@ -69,6 +88,27 @@ export interface WPFetchOptions {
   tags?: string[];
   headers?: HeadersInit;
 }
+
+export interface PerspectiveItem {
+  id: string;
+  topic: string;
+  category: string;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  image: string;
+  alt: string;
+  href: string;
+}
+
+const VALID_TOPICS = [
+  "Strategy & Transformation",
+  "Customer Experience & Product",
+  "AI, Data & Automation",
+  "Digital Platforms & Operations",
+  "Cybersecurity & Responsible Technology",
+] as const;
 
 /**
  * Perform a WordPress REST API GET request against `${WORDPRESS_API_URL}/${endpoint}`.
@@ -93,7 +133,10 @@ export async function wpRestFetch<T>(
     },
   };
 
-  const res = await fetch(url, fetchInit);
+  const res = await fetch(url, {
+    ...fetchInit,
+    signal: AbortSignal.timeout(8000),
+  });
   if (!res.ok) {
     throw new Error(`WordPress REST request failed (${res.status} ${res.statusText}): ${url}`);
   }
@@ -125,7 +168,10 @@ export async function wpGraphQL<TData = Record<string, unknown>>(
     },
   };
 
-  const res = await fetch(url, fetchInit);
+  const res = await fetch(url, {
+    ...fetchInit,
+    signal: AbortSignal.timeout(8000),
+  });
   if (!res.ok) {
     throw new Error(`WPGraphQL request failed (${res.status} ${res.statusText}): ${url}`);
   }
@@ -195,4 +241,246 @@ export async function getWpPageBySlug(
     ...options,
   });
   return pages[0] ?? null;
+}
+
+/**
+ * Safe wrappers that never throw during SSR/ISR if the WordPress backend is unreachable.
+ */
+export async function safeGetWpPosts(
+  params: { perPage?: number; page?: number; search?: string } = {},
+  options?: WPFetchOptions
+): Promise<WPPost[]> {
+  try {
+    return await getWpPosts(params, options);
+  } catch (err) {
+    console.warn("[WordPress] Failed to fetch posts:", err);
+    return [];
+  }
+}
+
+export async function safeGetWpPostBySlug(
+  slug: string,
+  options?: WPFetchOptions
+): Promise<WPPost | null> {
+  try {
+    // Check the single deduplicated post list first so SSG/Vercel builds do not
+    // flood the WordPress host with hundreds of concurrent ?slug= requests.
+    const recentPosts = await getWpPosts({ perPage: 100 }, options);
+    const match = recentPosts.find((p) => p.slug === slug);
+    if (match) return match;
+    if (recentPosts.length < 100) return null;
+
+    return await getWpPostBySlug(slug, options);
+  } catch (err) {
+    console.warn(`[WordPress] Failed to fetch post "${slug}":`, err);
+    return null;
+  }
+}
+
+export async function safeGetWpPageBySlug(
+  slug: string,
+  options?: WPFetchOptions
+): Promise<WPPage | null> {
+  try {
+    return await getWpPageBySlug(slug, options);
+  } catch (err) {
+    console.warn(`[WordPress] Failed to fetch page "${slug}":`, err);
+    return null;
+  }
+}
+
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#039;|&#39;|&rsquo;|&lsquo;/gi, "'")
+    .replace(/&ldquo;|&rdquo;/gi, '"')
+    .replace(/&#8211;|&ndash;/gi, "–")
+    .replace(/&#8212;|&mdash;/gi, "—")
+    .replace(/&#8230;|&hellip;/gi, "...")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function isDefaultWpSamplePost(post: WPPost): boolean {
+  return (
+    post.slug === "hello-world" &&
+    stripHtml(post.title?.rendered || "").toLowerCase() === "hello world!" &&
+    stripHtml(post.content?.rendered || "").includes(
+      "Welcome to WordPress. This is your first post."
+    )
+  );
+}
+
+export function formatWpDate(isoDate: string): string {
+  try {
+    const parsed = new Date(isoDate);
+    if (Number.isNaN(parsed.getTime())) return isoDate;
+    return parsed.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  } catch {
+    return isoDate;
+  }
+}
+
+export function estimateReadTime(html: string): string {
+  const words = stripHtml(html).split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(1, Math.ceil(words / 200));
+  return `${mins} min read`;
+}
+
+function resolveWpCategoryTopic(post: WPPost): string {
+  const categories = post._embedded?.["wp:term"]?.[0] || [];
+  const primaryCat = categories.find((c) => c.slug !== "uncategorized")?.name;
+  if (!primaryCat) return "AI, Data & Automation";
+
+  const exact = VALID_TOPICS.find(
+    (t) => t.toLowerCase() === primaryCat.toLowerCase()
+  );
+  if (exact) return exact;
+
+  const lower = primaryCat.toLowerCase();
+  if (/security|cyber|trust|privacy|compliance/.test(lower)) {
+    return "Cybersecurity & Responsible Technology";
+  }
+  if (/ai|agent|automation|data|analytics|ml|embedded|iot/.test(lower)) {
+    return "AI, Data & Automation";
+  }
+  if (/product|ux|design|experience|marketing|customer/.test(lower)) {
+    return "Customer Experience & Product";
+  }
+  if (/cloud|platform|devops|software|operation|it/.test(lower)) {
+    return "Digital Platforms & Operations";
+  }
+  return "Strategy & Transformation";
+}
+
+export function mapWpPostToPerspectiveItem(
+  post: WPPost,
+  routePrefix: "/blog" | "/perspectives" = "/blog"
+): PerspectiveItem {
+  const topic = resolveWpCategoryTopic(post);
+  const media = post._embedded?.["wp:featuredmedia"]?.[0];
+  const title = stripHtml(post.title?.rendered || post.slug);
+  const description = stripHtml(post.excerpt?.rendered || post.content?.rendered || "").slice(0, 180);
+
+  return {
+    id: post.slug,
+    topic,
+    category: topic,
+    title,
+    description,
+    date: formatWpDate(post.date),
+    time: estimateReadTime(post.content?.rendered || ""),
+    image: media?.source_url || "/images/blog/hello-world.png",
+    alt: media?.alt_text || title,
+    href: `${routePrefix}/${post.slug}`,
+  };
+}
+
+export function buildWpPostMetadata(wpPost: WPPost): {
+  title: string;
+  description: string;
+} {
+  return {
+    title:
+      wpPost.yoast_head_json?.title ||
+      `${stripHtml(wpPost.title.rendered)} | VisualSoft Global`,
+    description:
+      wpPost.yoast_head_json?.description ||
+      stripHtml(wpPost.excerpt.rendered || wpPost.content.rendered).slice(
+        0,
+        155
+      ),
+  };
+}
+
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Renders a WordPress post into the standard VisualSoft Global article shell.
+ */
+export function renderWpArticleHtml(
+  post: WPPost,
+  section: { label: string; href: string } = { label: "Blog", href: "/blog" }
+): string {
+  const title = stripHtml(post.title?.rendered || post.slug);
+  const excerpt = stripHtml(post.excerpt?.rendered || "");
+  const topic = resolveWpCategoryTopic(post);
+  const dateStr = formatWpDate(post.date);
+  const readTime = estimateReadTime(post.content?.rendered || "");
+  const media = post._embedded?.["wp:featuredmedia"]?.[0];
+  const featuredImgUrl = media?.source_url || "";
+  const featuredAlt = escapeHtml(media?.alt_text || title);
+
+  const featuredBlock = featuredImgUrl
+    ? `<div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-800/40 my-8 aspect-[16/9] bg-slate-950">
+         <img src="${escapeHtml(featuredImgUrl)}" alt="${featuredAlt}" class="w-full h-full object-cover" />
+       </div>`
+    : "";
+
+  const excerptBlock = excerpt
+    ? `<p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed font-light">${escapeHtml(excerpt)}</p>`
+    : "";
+
+  return `
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
+      <nav class="flex items-center gap-2 text-xs text-slate-500 mb-8 font-mono">
+        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+        <span>/</span>
+        <a href="${escapeHtml(section.href)}" class="hover:text-blue-600 transition-colors">${escapeHtml(section.label)}</a>
+        <span>/</span>
+        <span class="text-slate-900 dark:text-slate-200 font-semibold truncate max-w-xs">${escapeHtml(title)}</span>
+      </nav>
+
+      <article class="space-y-8">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-blue-600/10 text-blue-600 dark:text-cyan-400 border border-blue-600/20">${escapeHtml(topic)}</span>
+            <span class="text-xs text-slate-400 font-mono">${escapeHtml(dateStr)}</span>
+            <span class="text-xs text-slate-400 font-mono">&bull;</span>
+            <span class="text-xs text-slate-400 font-mono font-medium">${escapeHtml(readTime)}</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-4 leading-tight">${escapeHtml(title)}</h1>
+          ${excerptBlock}
+        </div>
+
+        ${featuredBlock}
+
+        <div class="prose prose-lg prose-slate dark:prose-invert max-w-none space-y-6 leading-relaxed border-t border-slate-200 dark:border-slate-800 pt-8 wp-content-body">
+          ${post.content?.rendered || ""}
+        </div>
+
+        <div class="mt-16 p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-[#0a1226] to-[#0f1d3d] border border-cyan-500/20 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
+          <div class="relative z-10 max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 mb-3">
+              Strategic Engineering &amp; AI
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Turn Insights into Enterprise Impact</h3>
+            <p class="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">
+              Connect with VisualSoft&apos;s senior engineering architects and artificial intelligence practice leads to design high-throughput, mission-critical systems.
+            </p>
+          </div>
+          <div class="relative z-10 shrink-0">
+            <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 text-slate-950 font-extrabold text-sm hover:brightness-110 shadow-lg shadow-cyan-500/30 transition-all">
+              Talk To Our Experts &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  `;
 }

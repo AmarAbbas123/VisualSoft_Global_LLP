@@ -23,6 +23,11 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "grassy-dimgray-tapir-06.hostingersite.com",
+        pathname: "/wp-content/**",
+      },
+      {
+        protocol: "https",
         hostname: "cms.visualsoft-inc.com",
         pathname: "/wp-content/**",
       },

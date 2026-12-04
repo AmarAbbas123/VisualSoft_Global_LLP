@@ -6,19 +6,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import perspectivesData from "@/content/perspectives-list.json";
 import { Button } from "@/components/ui/Button";
-
-interface PerspectiveItem {
-  id: string;
-  topic: string;
-  category: string;
-  title: string;
-  description: string;
-  date: string;
-  time: string;
-  image: string;
-  alt: string;
-  href: string;
-}
+import type { PerspectiveItem } from "@/lib/wordpress";
 
 const TOPICS = [
   "All",
@@ -80,7 +68,11 @@ function TopicUrlSync({
   return null;
 }
 
-export default function AllPerspectivesSection() {
+export default function AllPerspectivesSection({
+  wpPosts = [],
+}: {
+  wpPosts?: PerspectiveItem[];
+}) {
   const [selectedTopic, setSelectedTopic] = useState<TopicType>("All");
   const [visibleCount, setVisibleCount] = useState<number>(6);
   const [searchTerm, setSearchTerm] = useState<string>("");
@@ -151,12 +143,20 @@ export default function AllPerspectivesSection() {
   };
 
   const filteredList = useMemo(() => {
-    const baseList: PerspectiveItem[] =
+    const rawBase: PerspectiveItem[] =
       selectedTopic === "All"
         ? (perspectivesData.allInterleaved as PerspectiveItem[])
         : (perspectivesData.perspectives as PerspectiveItem[]).filter(
             (item) => item.topic === selectedTopic
           );
+
+    const wpMatching =
+      selectedTopic === "All"
+        ? wpPosts
+        : wpPosts.filter((item) => item.topic === selectedTopic);
+
+    const wpIds = new Set(wpMatching.map((item) => item.id));
+    const baseList = [...wpMatching, ...rawBase.filter((item) => !wpIds.has(item.id))];
 
     const f = searchTerm.trim().toLowerCase();
     if (!f) return baseList;
@@ -164,7 +164,7 @@ export default function AllPerspectivesSection() {
     return baseList.filter((item) =>
       `${item.title} ${item.description} ${item.category}`.toLowerCase().includes(f)
     );
-  }, [selectedTopic, searchTerm]);
+  }, [selectedTopic, searchTerm, wpPosts]);
 
   return (
     <section

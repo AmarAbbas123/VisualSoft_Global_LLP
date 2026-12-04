@@ -1,8 +1,10 @@
 import React from "react";
 import AllPerspectivesSection from "@/components/AllPerspectivesSection";
+import type { PerspectiveItem } from "@/lib/wordpress";
 
 export interface PerspectivesPageViewProps {
   contentHtml: string;
+  wpPosts?: PerspectiveItem[];
 }
 
 /**
@@ -10,7 +12,10 @@ export interface PerspectivesPageViewProps {
  * Clean, named page view for /perspectives.
  * Houses the editorial hero, interactive topic filtering, and article grid.
  */
-export function PerspectivesPageView({ contentHtml }: PerspectivesPageViewProps) {
+export function PerspectivesPageView({
+  contentHtml,
+  wpPosts = [],
+}: PerspectivesPageViewProps) {
   const allIdx = contentHtml.indexOf('<section aria-labelledby="all-perspectives-heading"');
   const afterAllStart = contentHtml.indexOf("</section>", allIdx) + 10;
 
@@ -32,7 +37,7 @@ export function PerspectivesPageView({ contentHtml }: PerspectivesPageViewProps)
     >
       <div className="min-h-screen bg-white text-[#0B1120]">
         <div dangerouslySetInnerHTML={{ __html: beforeHtml }} />
-        <AllPerspectivesSection />
+        <AllPerspectivesSection wpPosts={wpPosts} />
         <div dangerouslySetInnerHTML={{ __html: afterHtml }} />
       </div>
     </main>
