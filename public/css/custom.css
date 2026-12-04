@@ -654,3 +654,635 @@ section[data-header-overlay="dark"] h1:not(.HeroSection_title__La_gG) {
   box-shadow: 0 4px 10px rgba(35, 61, 255, 0.2) !important;
 }
 
+/* Hide right-side animation artwork in top hero 1 */
+#hero .HeroSection_artwork__yAs63,
+#hero .HomeHeroAnimation_container__jdCXx,
+#hero svg[data-continuity-scene="true"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   Our Presence Unified Tabs Card (Matches Our Digital Capabilities)
+   One continuous outer card border, divider lines between tabs, no separate pill borders
+   ========================================================================== */
+#ecosystem .OurPresence_tabs,
+.OurPresence_tabs {
+  pointer-events: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: rgba(10, 20, 42, 0.65) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  width: 100% !important;
+  max-width: 350px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+#ecosystem .OurPresence_tab,
+.OurPresence_tab {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 56px !important;
+  padding: 16px 24px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  font-family: var(--font-inter), 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  color: #94a3b8 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+  overflow: hidden !important;
+  user-select: none !important;
+}
+
+#ecosystem .OurPresence_tab:last-child,
+.OurPresence_tab:last-child {
+  border-bottom: none !important;
+}
+
+#ecosystem .OurPresence_tab:hover:not(.is-active):not([aria-selected="true"]),
+.OurPresence_tab:hover:not(.is-active):not([aria-selected="true"]) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+/* Active State (Matches Our Digital Capabilities: soft blue tint background, blue text, horizontal divider, NO left bar) */
+#ecosystem .OurPresence_tab.is-active,
+#ecosystem .OurPresence_tab[aria-selected="true"],
+.OurPresence_tab.is-active,
+.OurPresence_tab[aria-selected="true"] {
+  background: linear-gradient(90deg, rgba(35, 61, 255, 0.22) 0%, rgba(35, 61, 255, 0.10) 100%) !important;
+  color: #52B7FF !important;
+  font-weight: 650 !important;
+  border: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+}
+
+#ecosystem .OurPresence_tab.is-active:last-child,
+#ecosystem .OurPresence_tab[aria-selected="true"]:last-child,
+.OurPresence_tab.is-active:last-child,
+.OurPresence_tab[aria-selected="true"]:last-child {
+  border-bottom: none !important;
+}
+
+#ecosystem .OurPresence_tab,
+#ecosystem .OurPresence_tab:focus,
+#ecosystem .OurPresence_tab:focus-visible,
+#ecosystem .OurPresence_tab:active,
+#ecosystem .OurPresence_tab.is-active,
+#ecosystem .OurPresence_tab[aria-selected="true"],
+.OurPresence_tab,
+.OurPresence_tab:focus,
+.OurPresence_tab:focus-visible,
+.OurPresence_tab:active,
+.OurPresence_tab.is-active,
+.OurPresence_tab[aria-selected="true"] {
+  outline: none !important;
+  outline-width: 0 !important;
+  box-shadow: none !important;
+  border-left: 0 none transparent !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Remove any left vertical bar / border - matches Our Digital Capabilities tab style 100% */
+#ecosystem .OurPresence_tab::before,
+#ecosystem .OurPresence_tab::after,
+#ecosystem .OurPresence_tab:focus::before,
+#ecosystem .OurPresence_tab:focus-visible::before,
+#ecosystem .OurPresence_tab:active::before,
+#ecosystem .OurPresence_tab.is-active::before,
+#ecosystem .OurPresence_tab.is-active::after,
+#ecosystem .OurPresence_tab[aria-selected="true"]::before,
+#ecosystem .OurPresence_tab[aria-selected="true"]::after,
+.OurPresence_tab::before,
+.OurPresence_tab::after,
+.OurPresence_tab:focus::before,
+.OurPresence_tab:active::before,
+.OurPresence_tab.is-active::before,
+.OurPresence_tab.is-active::after,
+.OurPresence_tab[aria-selected="true"]::before,
+.OurPresence_tab[aria-selected="true"]::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  border: 0 none transparent !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+#ecosystem .OurPresence_tabIndicator,
+.OurPresence_tabIndicator {
+  display: none !important;
+}
+
+#ecosystem .OurPresence_tabText,
+.OurPresence_tabText {
+  position: relative !important;
+  padding-left: 0 !important;
+  letter-spacing: -0.01em !important;
+}
+
+
+
+
+/* ==========================================================================
+   Testimonials Section: Clip-Path Sticky-Stacking Wipe Animation
+   - Replicating Leadership Section Motion & Architecture
+   - Pinned 100vh stage over 280vh scroll runway
+   - Cards stacked in identical grid cells
+   - Smooth clip-path wipe effect revealing incoming card from bottom to top
+   ========================================================================== */
+#testimonials {
+  position: relative !important;
+  height: 280vh !important;
+  background-color: #101b2a !important;
+  color: #ffffff !important;
+  scroll-margin-top: 80px !important;
+  width: 100% !important;
+}
+
+#testimonials-stage {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  grid-template-rows: 1fr !important;
+  align-items: center !important;
+  justify-items: center !important;
+  background-color: #101b2a !important;
+  box-sizing: border-box !important;
+}
+
+.testimonial-wipe-card {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 / -1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  background-color: #101b2a !important;
+  will-change: clip-path !important;
+  transition: clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: clamp(24px, 4.5vw, 60px) clamp(20px, 6vw, 80px) !important;
+}
+
+/* Card 0: Base card - always visible below incoming cards */
+.testimonial-wipe-card[data-testimonial-card="0"] {
+  z-index: 10 !important;
+  clip-path: inset(0 0 0 0) !important;
+  pointer-events: auto !important;
+}
+
+/* Card 1: Starts clipped at bottom (100%), wipes up to (0%) on scroll */
+.testimonial-wipe-card[data-testimonial-card="1"] {
+  z-index: 20 !important;
+  clip-path: inset(100% 0 0 0) !important;
+  pointer-events: none !important;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.75) !important;
+}
+
+.testimonial-wipe-card[data-testimonial-card="1"].is-wiped-in {
+  clip-path: inset(0% 0 0 0) !important;
+  pointer-events: auto !important;
+}
+
+/* Card 2: Starts clipped at bottom (100%), wipes up to (0%) on scroll */
+.testimonial-wipe-card[data-testimonial-card="2"] {
+  z-index: 30 !important;
+  clip-path: inset(100% 0 0 0) !important;
+  pointer-events: none !important;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.75) !important;
+}
+
+.testimonial-wipe-card[data-testimonial-card="2"].is-wiped-in {
+  clip-path: inset(0% 0 0 0) !important;
+  pointer-events: auto !important;
+}
+
+/* Testimonial Card Inner Composition */
+.TestimonialCard_composition {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  column-gap: clamp(36px, 5vw, 80px) !important;
+  row-gap: 28px !important;
+  max-width: 1200px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.TestimonialCard_identity {
+  min-width: 0 !important;
+  z-index: 2 !important;
+}
+
+.TestimonialCard_eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  color: #52b7ff !important;
+  margin-bottom: 14px !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_eyebrow .pulse-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background-color: #233dff !important;
+  box-shadow: 0 0 10px #52b7ff !important;
+  display: inline-block !important;
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+.TestimonialCard_authorName {
+  margin: 0 !important;
+  font-size: clamp(34px, 4.2vw, 56px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.04em !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_role {
+  margin: 10px 0 0 0 !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_quote {
+  margin: 22px 0 0 0 !important;
+  font-size: clamp(17px, 1.6vw, 21px) !important;
+  line-height: 1.65 !important;
+  color: #cbd5e1 !important;
+  font-weight: 400 !important;
+  max-width: 52ch !important;
+  position: relative !important;
+  font-style: normal !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 24px !important;
+  padding: 8px 18px !important;
+  border-radius: 9999px !important;
+  background: rgba(35, 61, 255, 0.15) !important;
+  border: 1px solid rgba(82, 183, 255, 0.3) !important;
+  color: #93c5fd !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_badge svg {
+  color: #52b7ff !important;
+  flex-shrink: 0 !important;
+}
+
+/* Visual Container (Right Column) */
+.TestimonialCard_visual {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  height: clamp(380px, 48vh, 490px) !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6) !important;
+  justify-self: end !important;
+  background-color: #0c1420 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: clamp(20px, 2.8vw, 30px) !important;
+  box-sizing: border-box !important;
+}
+
+.TestimonialCard_bgImg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  opacity: 0.45 !important;
+  filter: saturate(1.2) contrast(1.1) !important;
+  pointer-events: none !important;
+}
+
+.TestimonialCard_overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(180deg, rgba(12, 20, 32, 0.5) 0%, rgba(12, 20, 32, 0.85) 55%, rgba(12, 20, 32, 0.98) 100%) !important;
+  pointer-events: none !important;
+}
+
+.TestimonialCard_visualTop {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.TestimonialCard_tagPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 12px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #e2e8f0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_quoteWatermark {
+  width: 54px !important;
+  height: 54px !important;
+  opacity: 0.18 !important;
+  color: #ffffff !important;
+}
+
+.TestimonialCard_visualBottom {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.TestimonialCard_metricBox {
+  background: rgba(16, 27, 42, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px !important;
+}
+
+.TestimonialCard_metricVal {
+  font-size: clamp(22px, 2.4vw, 30px) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_metricLabel {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  margin-top: 4px !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_visualMeta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 4px !important;
+}
+
+.TestimonialCard_clientOrg {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #f1f5f9 !important;
+  font-family: inherit !important;
+}
+
+.TestimonialCard_stars {
+  color: #f59e0b !important;
+  letter-spacing: 2px !important;
+  font-size: 13px !important;
+}
+
+/* Sticky Stage Pagination Dots */
+.testimonial-nav-dock {
+  position: absolute !important;
+  bottom: 28px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 40 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: rgba(10, 18, 30, 0.65) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  padding: 8px 16px !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45) !important;
+}
+
+.testimonial-nav-btn,
+.testimonial-nav-dot {
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  min-height: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  cursor: pointer !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  outline: none !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+}
+
+.testimonial-nav-btn:hover,
+.testimonial-nav-dot:hover {
+  background: rgba(255, 255, 255, 0.7) !important;
+  transform: scale(1.2) !important;
+}
+
+.testimonial-nav-btn.is-active,
+.testimonial-nav-dot.is-active {
+  width: 26px !important;
+  background: linear-gradient(90deg, #233dff 0%, #52b7ff 100%) !important;
+  border-color: rgba(82, 183, 255, 0.6) !important;
+  box-shadow: 0 0 12px rgba(82, 183, 255, 0.7) !important;
+}
+
+.testimonial-nav-btn .dot,
+.testimonial-nav-btn span {
+  display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  #testimonials {
+    height: 250vh !important;
+  }
+  .TestimonialCard_composition {
+    grid-template-columns: 1fr !important;
+    row-gap: 20px !important;
+  }
+  .TestimonialCard_visual {
+    display: none !important;
+  }
+  .TestimonialCard_authorName {
+    font-size: clamp(28px, 6vw, 40px) !important;
+  }
+  .TestimonialCard_quote {
+    font-size: 16px !important;
+    max-width: 100% !important;
+  }
+  .testimonial-nav-dock {
+    bottom: 16px !important;
+  }
+}
+
+
+/* Custom CTA Section Artwork Styling */
+.FinalCTASection_image__LHKc2 {
+  filter: none !important;
+  opacity: 0.92 !important;
+  object-fit: cover !important;
+  object-position: 70% center !important;
+}
+
+
+/* ==========================================================================
+   Universal CTA Section Background Artwork & Styling
+   - Ensures CTA background images render on ALL pages with 100% reliability
+   ========================================================================== */
+.FinalCTASection_section___CSsX {
+  position: relative !important;
+  background-color: #030c1b !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.FinalCTASection_band__IOcPp {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  min-height: 340px !important;
+  margin-inline: auto !important;
+  background-color: #15212e !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.FinalCTASection_content__c_Zzh {
+  position: relative !important;
+  z-index: 5 !important;
+  width: min(732px, calc((100% - 64px) * 0.6)) !important;
+  margin-left: max(32px, calc((100% - 1200px) / 2)) !important;
+  padding: 44px 0 44px 40px !important;
+}
+
+.FinalCTASection_artwork__mJCEu {
+  position: absolute !important;
+  inset: 0 0 0 auto !important;
+  width: 48% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  display: block !important;
+}
+
+.FinalCTASection_artwork__mJCEu:after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(90deg, #15212e 0%, rgba(21, 33, 46, 0.65) 25%, rgba(21, 33, 46, 0.05) 75%) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.FinalCTASection_image__LHKc2 {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: right center !important;
+  filter: none !important;
+  opacity: 0.95 !important;
+  display: block !important;
+}
+
+@media (max-width: 960px) {
+  .FinalCTASection_content__c_Zzh {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 36px 24px !important;
+  }
+  .FinalCTASection_artwork__mJCEu {
+    width: 100% !important;
+    opacity: 0.35 !important;
+  }
+  .FinalCTASection_artwork__mJCEu:after {
+    background: linear-gradient(90deg, #15212e 0%, rgba(21, 33, 46, 0.85) 60%, rgba(21, 33, 46, 0.4) 100%) !important;
+  }
+}

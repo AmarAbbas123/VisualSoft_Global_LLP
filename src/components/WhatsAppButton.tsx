@@ -6,7 +6,7 @@ export default function WhatsAppButton() {
   return (
     <aside aria-label="Contact VisualSoft Global">
       <a
-        href={`https://wa.me/923028509904?text=${encodeURIComponent(
+        href={`https://wa.me/923098915950?text=${encodeURIComponent(
           "Hi VisualSoft, I’d like to discuss a project."
         )}`}
         target="_blank"

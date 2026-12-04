@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import VisualSoftLogo from "./VisualSoftLogo";
+import LanguageSwitcher from "./LanguageSwitcher";
 import {
   ChevronDown,
   Menu,
@@ -18,6 +19,10 @@ import {
   Cpu,
   Laptop,
   ShoppingBag,
+  Landmark,
+  Truck,
+  Factory,
+  Boxes,
   UtensilsCrossed,
   Building2,
   HeartPulse,
@@ -33,46 +38,51 @@ import {
   ScanLine,
   Bell,
   LayoutDashboard,
-  Server
+  Server,
+  Globe,
+  Briefcase,
+  History,
+  Send,
+  Award
 } from "lucide-react";
 
 // Capabilities array matching target site
 const CAPABILITIES = [
   {
-    title: "Software Development",
+    title: "AI-Enabled Custom Software Development",
     icon: Terminal,
     desc: "Software built for your needs",
-    path: "/capabilities/software-development"
+    path: "/capabilities/custom-software-development"
   },
   {
-    title: "Cloud Engineering",
-    icon: Cloud,
-    desc: "Reliable cloud tools for your business",
-    path: "/capabilities/cloud-engineering"
+    title: "AI-Enabled Embedded System Design",
+    icon: Cpu,
+    desc: "Connected hardware & IoT embedded systems",
+    path: "/capabilities/embedded-system-design"
   },
   {
-    title: "Cybersecurity",
+    title: "AI Agent Development",
+    icon: Sparkles,
+    desc: "Autonomous agents & intelligent workflows",
+    path: "/capabilities/ai-agent-development"
+  },
+  {
+    title: "Managed IT Services",
     icon: ShieldCheck,
-    desc: "Protect your business and your data",
-    path: "/capabilities/cybersecurity"
+    desc: "Proactive infrastructure & security operations",
+    path: "/capabilities/managed-it-services"
   },
   {
-    title: "Design",
-    icon: Palette,
-    desc: "Simple designs that are easy to use",
-    path: "/capabilities/design"
+    title: "Data & Analytics",
+    icon: Layers,
+    desc: "Business intelligence & predictive insights",
+    path: "/capabilities/data-analytics"
   },
   {
-    title: "Growth Marketing",
+    title: "Digital Marketing Services",
     icon: TrendingUp,
     desc: "Reach more people and grow sales",
-    path: "/capabilities/growth-marketing"
-  },
-  {
-    title: "AI Automation",
-    icon: Cpu,
-    desc: "Save time on everyday tasks with AI",
-    path: "/capabilities/ai-automation"
+    path: "/capabilities/digital-marketing-services"
   }
 ];
 
@@ -80,61 +90,80 @@ const CAPABILITIES = [
 const INDUSTRIES = [
   { title: "Technology", icon: Laptop, path: "/industries/technology" },
   { title: "Retail & E-commerce", icon: ShoppingBag, path: "/industries/retail-e-commerce" },
-  { title: "Restaurants", icon: UtensilsCrossed, path: "/industries/restaurants" },
-  { title: "Real Estate", icon: Building2, path: "/industries/real-estate" },
-  { title: "Healthcare", icon: HeartPulse, path: "/industries/healthcare" },
+  { title: "FinTech", icon: Landmark, path: "/industries/fintech" },
+  { title: "Transportation", icon: Truck, path: "/industries/transportation" },
+  { title: "Surveillance", icon: ShieldCheck, path: "/industries/surveillance" },
   { title: "Education", icon: GraduationCap, path: "/industries/education" },
-  { title: "Hospitality", icon: Hotel, path: "/industries/hospitality" },
-  { title: "Travel & Tourism", icon: Compass, path: "/industries/travel-tourism" }
+  { title: "Manufacturing", icon: Factory, path: "/industries/manufacturing" },
+  { title: "Supply Chain", icon: Boxes, path: "/industries/supply-chain" }
 ];
 
 // Company links matching target site
 const COMPANY_LINKS = [
-  { title: "About Us", desc: "Meet VisualSoft Global and the capabilities we bring together.", path: "/who-we-are" },
-  { title: "Our Journey", desc: "How VisualSoft Global has grown and evolved.", path: "/who-we-are#our-journey" },
-  { title: "Leadership Team", desc: "Meet the leadership behind VisualSoft Global.", path: "/who-we-are#leadership" },
-  { title: "Careers", desc: "Explore opportunities to work with VisualSoft Global.", path: "/careers", badge: "HIRING" }
+  { title: "About VisualSoft", icon: Building2, desc: "Meet VisualSoft and the capabilities we bring together.", path: "/who-we-are" },
+  { title: "Our Journey", icon: History, desc: "How VisualSoft has grown and evolved across 25+ years.", path: "/who-we-are#our-journey" },
+  { title: "Leadership Team", icon: Users, desc: "Meet the executive leaders behind our global squads.", path: "/who-we-are#leadership" },
+  { title: "Careers", icon: Briefcase, desc: "Explore open engineering opportunities with us.", path: "/careers", badge: "HIRING" },
+  { title: "Talk To Us", icon: Send, desc: "Consult directly with our solution architects.", path: "/contact" }
 ];
 
 // Principles & Approach matching target site
 const PRINCIPLES_LINKS = [
-  { title: "Mission & Vision", desc: "The purpose behind our work and the future we want to build.", path: "/who-we-are#mission-and-vision" },
-  { title: "Our Values", desc: "The principles that guide our decisions and relationships.", path: "/who-we-are#our-values" },
-  { title: "Our Approach", desc: "How we bring our capabilities together around your business.", path: "/who-we-are#our-approach" }
+  { title: "Mission & Vision", icon: Compass, desc: "The purpose behind our work and the future we build.", path: "/who-we-are#mission-and-vision" },
+  { title: "Our Values", icon: Award, desc: "The core principles that guide our technical decisions.", path: "/who-we-are#our-values" },
+  { title: "Our Approach", icon: Layers, desc: "How we align cross-discipline capabilities around your goals.", path: "/who-we-are#our-approach" },
+  { title: "Global Operations", icon: Globe, desc: "15+ countries served with 24/7 mission-critical operations.", path: "/who-we-are#our-journey" },
+  { title: "Zero-Trust Security", icon: ShieldCheck, desc: "Enterprise governance, data protection, and compliance.", path: "/who-we-are#our-values" }
 ];
 
-// Ecosystem programs matching target site
-const ECOSYSTEM_LINKS = [
-  { title: "Startup Program", desc: "Digital support for startups, from validation to growth.", path: "/ecosystem/startup-program" },
-  { title: "NGO Program", desc: "Digital support for organizations working towards their mission.", path: "/ecosystem/ngo-program" },
-  { title: "Growth Enablement Program", desc: "Practical digital support for businesses ready for their next stage.", path: "/ecosystem/growth-enablement-program" },
-  { title: "Founders Club", desc: "Annual support and a founder community for agencies in Pakistan.", path: "/ecosystem/founders-club" }
+// Company Quick Links
+const COMPANY_QUICK_LINKS = [
+  { title: "Who We Are", href: "/who-we-are" },
+  { title: "Leadership", href: "/who-we-are#leadership" },
+  { title: "Open Roles", href: "/careers" },
+  { title: "Contact Us", href: "/contact" }
 ];
 
 // Perspectives links matching target site
 const PERSPECTIVES_LINKS = [
-  { title: "Experience & Product", desc: "Build useful products and clearer customer journeys.", path: "/perspectives?topic=experience#all-perspectives" },
-  { title: "Digital Operations", desc: "Connect platforms, software and everyday operations.", path: "/perspectives?topic=platforms#all-perspectives" },
-  { title: "AI & Automation", desc: "Explore where AI and automation can create practical value.", path: "/perspectives?topic=ai#all-perspectives" },
-  { title: "Cybersecurity & Trust", desc: "Make informed decisions about security, risk and responsible technology.", path: "/perspectives?topic=security#all-perspectives" },
-  { title: "Strategy & Transformation", desc: "Plan technology changes around your business priorities.", path: "/perspectives?topic=strategy#all-perspectives" }
+  { title: "Experience & Product", icon: Compass, desc: "Build useful products and clearer customer journeys.", path: "/perspectives?topic=experience#all-perspectives" },
+  { title: "Digital Operations", icon: Layers, desc: "Connect platforms, software and everyday operations.", path: "/perspectives?topic=platforms#all-perspectives" },
+  { title: "AI & Automation", icon: Sparkles, desc: "Explore where AI and automation can create practical value.", path: "/perspectives?topic=ai#all-perspectives" },
+  { title: "Cybersecurity & Trust", icon: ShieldCheck, desc: "Make informed decisions about security, risk and responsible technology.", path: "/perspectives?topic=security#all-perspectives" },
+  { title: "Strategy & Transformation", icon: TrendingUp, desc: "Plan technology changes around your business priorities.", path: "/perspectives?topic=strategy#all-perspectives" }
 ];
 
 // Solution studies matching target site
 const SOLUTION_STUDIES = [
   {
-    tag: "CASE STUDY",
-    tagClass: "bg-slate-800 text-white",
-    title: "Tenant-Aware Scaling for a Growing SaaS Product",
-    desc: "Separate background workloads to keep everyday SaaS use responsive.",
-    href: "/case-studies/scalable-saas-architecture"
+    title: "Urban Security & Intelligence",
+    icon: Building2,
+    desc: "Public-safety GIS mapping & ANPR control",
+    path: "/case-studies/urban-security-intelligence-system"
   },
   {
-    tag: "TRANSFORMATION",
-    tagClass: "bg-brand-blue text-white",
-    title: "Product Feedback, Roadmap Decisions and Release Readiness",
-    desc: "Connect customer feedback, roadmap decisions and release readiness.",
-    href: "/case-studies/unified-product-operations"
+    title: "UAE E-Invoicing Platform",
+    icon: Landmark,
+    desc: "Automated tax compliance & data validation",
+    path: "/case-studies/e-invoicing-readiness-platform"
+  },
+  {
+    title: "Global SaaS Architecture",
+    icon: Laptop,
+    desc: "Tenant-aware scaling for enterprise B2B SaaS",
+    path: "/case-studies/global-b2b-b2c-saas-platform"
+  },
+  {
+    title: "Visual Pattern Recognition",
+    icon: ScanLine,
+    desc: "Edge computer vision & inspection models",
+    path: "/case-studies/visual-pattern-recognition"
+  },
+  {
+    title: "Reverse E-Commerce Platform",
+    icon: ShoppingBag,
+    desc: "High-throughput retail workflow automation",
+    path: "/case-studies/reverse-ecommerce-platform"
   }
 ];
 
@@ -481,7 +510,7 @@ function OurProductsMegaMenu({
   );
 }
 
-// Desktop Mega Menu: Who We Are
+// Desktop Mega Menu: Who We Are (Matching What We Do, Our Products & What We Think architecture)
 function WhoWeAreMegaMenu({
   onClose,
   onMouseEnter,
@@ -498,10 +527,37 @@ function WhoWeAreMegaMenu({
       aria-label="Explore site sections"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="fixed left-1/2 top-[78px] z-55 grid max-h-[calc(100dvh-94px)] w-[calc(100vw-2rem)] max-w-[850px] -translate-x-[38%] grid-cols-12 gap-6 overflow-x-hidden overflow-y-auto rounded-2xl border border-neutral-100 bg-white p-7 text-left shadow-2xl before:absolute before:-top-6 before:left-0 before:right-0 before:h-6 before:content-['']"
+      className="fixed left-1/2 top-[78px] z-50 grid max-h-[calc(100dvh-94px)] w-[calc(100vw-2rem)] max-w-[920px] -translate-x-1/2 grid-cols-12 gap-5 overflow-x-hidden overflow-y-auto rounded-2xl border border-neutral-100 bg-white p-7 text-left shadow-2xl before:absolute before:-top-6 before:left-0 before:right-0 before:h-6 before:content-[''] xl:w-auto xl:max-w-none xl:-translate-x-[40%] xl:grid-cols-[275px_300px_250px] xl:gap-0 xl:py-7 xl:pl-7 xl:pr-3"
     >
+      {/* Featured Company Story Column */}
+      <div className="col-span-4 flex flex-col h-full rounded-xl bg-[#B7E4FF]/15 backdrop-blur-md border border-[#B7E4FF]/45 text-dark-neutral p-5 relative overflow-hidden group xl:col-span-1 xl:mr-5">
+        <div className="absolute inset-0 bg-radial-gradient/5 pointer-events-none" />
+        <div className="relative">
+          <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-widest font-mono bg-brand-blue/10 text-brand-blue uppercase">
+            ABOUT VISUALSOFT
+          </span>
+          <h4 className="mt-3 text-lg font-bold leading-snug text-dark-neutral">
+            Over 25 Years of Proven Technical Lineage
+          </h4>
+          <p className="mt-2 text-xs text-neutral-600 leading-relaxed font-light font-sans">
+            Strategy, design, engineering, and cybersecurity brought together through one connected technology partner delivering mission-critical digital systems worldwide.
+          </p>
+        </div>
+        <div className="relative mt-auto pt-4 border-t border-neutral-100 z-10">
+          <Link
+            href="/who-we-are"
+            onClick={onClose}
+            className="w-full flex items-center justify-between text-xs font-bold text-brand-blue bg-white hover:bg-brand-blue hover:text-white border border-brand-blue/20 hover:border-brand-blue px-3.5 py-2.5 rounded-lg transition-all group/btn cursor-pointer shadow-xs"
+          >
+            Explore Who We Are
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 text-brand-blue group-hover/btn:text-white" />
+          </Link>
+        </div>
+        <div className="absolute -bottom-4 -right-4 w-28 h-28 bg-gradient-to-br from-[#B7E4FF]/25 to-transparent rounded-full blur-xl pointer-events-none" />
+      </div>
+
       {/* Company Column */}
-      <div className="col-span-4">
+      <div className="col-span-4 xl:col-span-1 xl:pl-5">
         <Link
           href="/who-we-are"
           onClick={onClose}
@@ -510,81 +566,93 @@ function WhoWeAreMegaMenu({
           COMPANY
         </Link>
         <div className="space-y-1">
-          {COMPANY_LINKS.map((item) => (
-            <Link
-              key={item.title}
-              href={item.path}
-              onClick={onClose}
-              className="block p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg group transition-all"
-            >
-              <div className="flex items-center gap-1.5">
-                <h5 className="text-[13px] font-bold text-dark-neutral group-hover:text-brand-blue">
-                  {item.title}
-                </h5>
-                {item.badge && (
-                  <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-brand-blue text-white font-mono">
-                    {item.badge}
-                  </span>
-                )}
-              </div>
-              <p className="text-[10px] text-neutral-600 mt-0.5">{item.desc}</p>
-            </Link>
-          ))}
+          {COMPANY_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.title}
+                href={item.path}
+                onClick={onClose}
+                className="flex items-start gap-2 p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg transition-all group"
+              >
+                <div className="mt-0.5 group-hover:scale-110 transition-transform">
+                  <Icon className="h-4 w-4 text-brand-blue" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <h5 className="text-[13px] font-bold text-dark-neutral group-hover:text-brand-blue transition-colors">
+                      {item.title}
+                    </h5>
+                    {item.badge && (
+                      <span className="text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-brand-blue text-white font-mono">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[10px] text-neutral-600 mt-0.5">{item.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
       {/* Principles & Approach Column */}
-      <div className="col-span-4">
-        <div className="text-[11px] font-bold text-neutral-600 uppercase tracking-widest border-b border-neutral-100 pb-2 mb-2">
+      <div className="col-span-4 pl-4 xl:col-span-1 xl:pr-2">
+        <div className="block text-[11px] font-bold text-neutral-600 uppercase tracking-widest border-b border-neutral-100 pb-2 mb-2">
           PRINCIPLES & APPROACH
         </div>
         <div className="space-y-1">
-          {PRINCIPLES_LINKS.map((item) => (
-            <Link
-              key={item.path}
-              href={item.path}
-              onClick={onClose}
-              className="block p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg group transition-all"
-            >
-              <h5 className="text-[13px] font-bold text-dark-neutral group-hover:text-brand-blue">
-                {item.title}
-              </h5>
-              <p className="text-[10px] text-neutral-600 mt-0.5 leading-relaxed">{item.desc}</p>
-            </Link>
-          ))}
+          {PRINCIPLES_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.title}
+                href={item.path}
+                onClick={onClose}
+                className="flex items-start gap-2 p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg transition-all group"
+              >
+                <div className="mt-0.5 group-hover:scale-110 transition-transform flex-shrink-0">
+                  <Icon className="h-4 w-4 text-brand-blue" />
+                </div>
+                <div>
+                  <h5 className="text-[13px] font-bold text-dark-neutral transition-colors group-hover:text-brand-blue">
+                    {item.title}
+                  </h5>
+                  <p className="text-[10px] text-neutral-600 mt-0.5 leading-relaxed">{item.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
-      {/* Ecosystem Column */}
-      <div className="col-span-4">
-        <Link
-          href="/ecosystem"
-          onClick={onClose}
-          className="block text-[11px] font-bold text-neutral-600 uppercase tracking-widest border-b border-neutral-100 pb-2 mb-2 transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-        >
-          ECOSYSTEM
-        </Link>
-        <div className="space-y-1">
-          {ECOSYSTEM_LINKS.map((item) => (
-            <Link
-              key={item.title}
-              href={item.path}
-              onClick={onClose}
-              className="block p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg group transition-all"
-            >
-              <span className="text-[12px] font-bold text-dark-neutral group-hover:text-brand-blue transition-colors">
-                {item.title}
-              </span>
-              <p className="text-[10px] text-neutral-600 mt-0.5 leading-relaxed">{item.desc}</p>
-            </Link>
-          ))}
+      {/* Bottom Row: Quick Links */}
+      <div className="col-span-12 mt-3 flex items-center justify-between border-t border-neutral-100 pt-4 text-[11px] font-bold text-neutral-500 xl:col-span-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="text-[9.5px] font-extrabold text-neutral-600 uppercase tracking-widest">
+            Company Quick Links:
+          </span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold text-neutral-600">
+            {COMPANY_QUICK_LINKS.map((link) => (
+              <Link
+                key={link.title}
+                href={link.href}
+                onClick={onClose}
+                className="flex min-h-11 items-center gap-1.5 font-semibold tracking-wider uppercase hover:text-brand-blue transition-colors"
+              >
+                <ArrowRight className="h-3 w-3 text-brand-blue transition-transform group-hover:translate-x-0.5" />
+                {link.title}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-// Desktop Mega Menu: What We Think
+// Desktop Mega Menu: What We Think (Matching What We Do & Our Products architecture)
 function WhatWeThinkMegaMenu({
   onClose,
   onMouseEnter,
@@ -601,10 +669,37 @@ function WhatWeThinkMegaMenu({
       aria-label="Explore site sections"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="fixed left-1/2 top-[78px] z-55 grid max-h-[calc(100dvh-94px)] w-[calc(100vw-2rem)] max-w-[850px] -translate-x-[38%] grid-cols-12 gap-6 overflow-x-hidden overflow-y-auto rounded-2xl border border-neutral-100 bg-white p-7 text-left shadow-2xl before:absolute before:-top-6 before:left-0 before:right-0 before:h-6 before:content-['']"
+      className="fixed left-1/2 top-[78px] z-50 grid max-h-[calc(100dvh-94px)] w-[calc(100vw-2rem)] max-w-[920px] -translate-x-1/2 grid-cols-12 gap-5 overflow-x-hidden overflow-y-auto rounded-2xl border border-neutral-100 bg-white p-7 text-left shadow-2xl before:absolute before:-top-6 before:left-0 before:right-0 before:h-6 before:content-[''] xl:w-auto xl:max-w-none xl:-translate-x-[40%] xl:grid-cols-[275px_300px_250px] xl:gap-0 xl:py-7 xl:pl-7 xl:pr-3"
     >
+      {/* Featured Insight / Case Study Column */}
+      <div className="col-span-4 flex flex-col h-full rounded-xl bg-[#B7E4FF]/15 backdrop-blur-md border border-[#B7E4FF]/45 text-dark-neutral p-5 relative overflow-hidden group xl:col-span-1 xl:mr-5">
+        <div className="absolute inset-0 bg-radial-gradient/5 pointer-events-none" />
+        <div className="relative">
+          <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold tracking-widest font-mono bg-brand-blue/10 text-brand-blue uppercase">
+            FEATURED STUDY
+          </span>
+          <h4 className="mt-3 text-lg font-bold leading-snug text-dark-neutral">
+            Urban Security and Intelligence System
+          </h4>
+          <p className="mt-2 text-xs text-neutral-600 leading-relaxed font-light font-sans">
+            Metropolitan public-safety platform integrating real-time GIS mapping, AFIS biometric verification, and automated ANPR border control.
+          </p>
+        </div>
+        <div className="relative mt-auto pt-4 border-t border-neutral-100 z-10">
+          <Link
+            href="/case-studies/urban-security-intelligence-system"
+            onClick={onClose}
+            className="w-full flex items-center justify-between text-xs font-bold text-brand-blue bg-white hover:bg-brand-blue hover:text-white border border-brand-blue/20 hover:border-brand-blue px-3.5 py-2.5 rounded-lg transition-all group/btn cursor-pointer shadow-xs"
+          >
+            Explore Case Study
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 text-brand-blue group-hover/btn:text-white" />
+          </Link>
+        </div>
+        <div className="absolute -bottom-4 -right-4 w-28 h-28 bg-gradient-to-br from-[#B7E4FF]/25 to-transparent rounded-full blur-xl pointer-events-none" />
+      </div>
+
       {/* Perspectives Column */}
-      <div className="col-span-4">
+      <div className="col-span-4 xl:col-span-1 xl:pl-5">
         <Link
           href="/perspectives"
           onClick={onClose}
@@ -613,24 +708,32 @@ function WhatWeThinkMegaMenu({
           PERSPECTIVES
         </Link>
         <div className="space-y-1">
-          {PERSPECTIVES_LINKS.map((item) => (
-            <Link
-              key={item.title}
-              href={item.path}
-              onClick={onClose}
-              className="block p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg group transition-all"
-            >
-              <h5 className="text-[13px] font-bold text-dark-neutral group-hover:text-brand-blue transition-colors">
-                {item.title}
-              </h5>
-              <p className="text-[10px] text-neutral-600 mt-0.5 leading-relaxed">{item.desc}</p>
-            </Link>
-          ))}
+          {PERSPECTIVES_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.path}
+                href={item.path}
+                onClick={onClose}
+                className="flex items-start gap-2 p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg transition-all group"
+              >
+                <div className="mt-0.5 group-hover:scale-110 transition-transform">
+                  <Icon className="h-4 w-4 text-brand-blue" />
+                </div>
+                <div>
+                  <h5 className="text-[13px] font-bold text-dark-neutral group-hover:text-brand-blue transition-colors">
+                    {item.title}
+                  </h5>
+                  <p className="text-[10px] text-neutral-600 mt-0.5">{item.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
       {/* Solution Studies Column */}
-      <div className="col-span-4">
+      <div className="col-span-4 pl-4 xl:col-span-1 xl:pr-2">
         <Link
           href="/case-studies"
           onClick={onClose}
@@ -638,72 +741,64 @@ function WhatWeThinkMegaMenu({
         >
           SOLUTION STUDIES
         </Link>
-        <div className="space-y-1.5">
-          {SOLUTION_STUDIES.map((study) => (
-            <Link
-              key={study.href}
-              href={study.href}
-              onClick={onClose}
-              className="block p-1 px-2 bg-slate-50 border border-slate-100/50 hover:bg-neutral-50 rounded-lg group transition-all"
-            >
-              <span className={`inline-block px-1.5 py-0.5 rounded text-[8px] font-bold ${study.tagClass} tracking-wider`}>
-                {study.tag}
-              </span>
-              <h5 className="text-[13px] font-bold text-dark-neutral mt-1 group-hover:text-brand-blue">
-                {study.title}
-              </h5>
-              <p className="text-[10px] text-neutral-600 mt-0.5 leading-relaxed">{study.desc}</p>
-            </Link>
-          ))}
+        <div className="space-y-1">
+          {SOLUTION_STUDIES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.path}
+                href={item.path}
+                onClick={onClose}
+                className="flex items-start gap-2 p-1 pl-2 hover:bg-neutral-50 hover:border-l-2 hover:border-brand-blue border-l-2 border-transparent rounded-lg transition-all group"
+              >
+                <div className="mt-0.5 group-hover:scale-110 transition-transform flex-shrink-0">
+                  <Icon className="h-4 w-4 text-brand-blue" />
+                </div>
+                <div>
+                  <h5 className="text-[13px] font-bold text-dark-neutral transition-colors group-hover:text-brand-blue">
+                    {item.title}
+                  </h5>
+                  <p className="text-[10px] text-neutral-600 mt-0.5 line-clamp-1">{item.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
-      {/* Resources Column */}
-      <div className="col-span-4 flex flex-col mb-2 rounded-xl bg-[#B7E4FF]/10 border border-[#B7E4FF]/30 text-dark-neutral p-5 relative overflow-hidden group">
-        <div className="absolute inset-0 bg-radial-gradient/5 pointer-events-none" />
-        <div className="relative">
-          <div className="text-[11px] font-bold text-neutral-600 uppercase tracking-widest border-b border-neutral-100 pb-2 mb-3">
-            RESOURCES
-          </div>
-          <Link
-            href="/resources/cloud-cost-review"
-            onClick={onClose}
-            aria-label="Cloud Cost Review Workbook"
-            className="relative block aspect-video w-full rounded-lg overflow-hidden bg-slate-100 border border-slate-200"
-          >
-            <Image
-              src="/images/resources/featured/cloud-cost-review.webp"
-              alt=""
-              fill
-              sizes="220px"
-              className="object-cover"
-            />
-            <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 bg-brand-blue text-[9px] font-bold text-white rounded font-mono">
-              XLSX RESOURCE
-            </span>
-          </Link>
-          <div className="mt-3.5">
-            <h5 className="text-[13px] font-bold text-dark-neutral hover:text-brand-blue transition-colors leading-snug">
-              <Link href="/resources/cloud-cost-review" onClick={onClose}>
-                Cloud Cost Review Workbook
-              </Link>
-            </h5>
-            <p className="text-[10px] text-neutral-500 mt-1.5 leading-relaxed font-sans">
-              Review cloud spending, compare potential savings and verify the results.
-            </p>
+      {/* Bottom Row: Explore Insights */}
+      <div className="col-span-12 mt-3 flex items-center justify-between border-t border-neutral-100 pt-4 text-[11px] font-bold text-neutral-500 xl:col-span-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="text-[9.5px] font-extrabold text-neutral-600 uppercase tracking-widest">
+            Explore Insights:
+          </span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold text-neutral-600">
+            <Link
+              href="/perspectives"
+              onClick={onClose}
+              className="flex min-h-11 items-center gap-1.5 font-semibold tracking-wider uppercase hover:text-brand-blue"
+            >
+              <Compass className="h-3.5 w-3.5 text-brand-blue transition-transform group-hover:scale-110" />
+              All Perspectives
+            </Link>
+            <Link
+              href="/case-studies"
+              onClick={onClose}
+              className="flex min-h-11 items-center gap-1.5 font-semibold tracking-wider uppercase hover:text-brand-blue"
+            >
+              <Layers className="h-3.5 w-3.5 text-brand-blue transition-transform group-hover:scale-110" />
+              All Case Studies
+            </Link>
+            <Link
+              href="/what-we-think"
+              onClick={onClose}
+              className="flex min-h-11 items-center gap-1.5 font-semibold tracking-wider uppercase hover:text-brand-blue"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-brand-blue transition-transform group-hover:scale-110" />
+              What We Think Overview
+            </Link>
           </div>
         </div>
-        <div className="relative mt-6 pt-4 border-t border-neutral-100 z-10">
-          <Link
-            href="/resources"
-            onClick={onClose}
-            className="w-full flex items-center justify-between text-xs font-bold text-brand-blue bg-white hover:bg-brand-blue hover:text-white border border-brand-blue/20 hover:border-brand-blue px-3.5 py-2.5 rounded-lg transition-all group/ar cursor-pointer shadow-xs"
-          >
-            Browse Resources
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/ar:translate-x-1 text-brand-blue group-hover/ar:text-white" />
-          </Link>
-        </div>
-        <div className="absolute -bottom-4 -right-4 w-28 h-28 bg-gradient-to-br from-[#B7E4FF]/20 to-transparent rounded-full blur-lg pointer-events-none" />
       </div>
     </div>
   );
@@ -1106,27 +1201,7 @@ function MobileDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                 </div>
               </div>
 
-              {/* Ecosystem */}
-              <div>
-                {renderSubsectionButton("ecosystem", "Ecosystem")}
-                <div id="mobile-subsection-ecosystem" hidden={activeSubsection !== "ecosystem"} className={subsectionClass("ecosystem", "max-h-[430px]")}>
-                  {ECOSYSTEM_LINKS.map((item) => (
-                    <Link
-                      key={item.title}
-                      href={item.path}
-                      onClick={onClose}
-                      className="group block rounded-xl px-2 py-2.5 transition-colors hover:bg-neutral-50"
-                    >
-                      <span className="text-sm font-semibold text-neutral-700 transition-colors group-hover:text-brand-blue">
-                        {item.title}
-                      </span>
-                      <span className="mt-0.5 block text-[11px] leading-snug text-neutral-400">
-                        {item.desc}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
+
             </div>
           </div>
         </section>
@@ -1194,35 +1269,14 @@ function MobileDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                   </Link>
                 </div>
               </div>
-
-              {/* Resources */}
-              <div>
-                {renderSubsectionButton("resources", "Resources")}
-                <div id="mobile-subsection-resources" hidden={activeSubsection !== "resources"} className={subsectionClass("resources", "max-h-[240px]")}>
-                  <Link
-                    href="/resources/cloud-cost-review"
-                    onClick={onClose}
-                    className="group block rounded-xl px-2 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-brand-blue"
-                  >
-                    Cloud Cost Review Workbook
-                  </Link>
-                  <Link
-                    href="/resources"
-                    onClick={onClose}
-                    className="group flex items-center justify-between rounded-xl px-2 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-brand-blue"
-                  >
-                    Browse Resources
-                    <ArrowRight className="h-4 w-4 text-brand-blue transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
             </div>
           </div>
         </section>
       </nav>
 
-      {/* Drawer Action: Talk To Us */}
-      <div className="mt-2 border-t border-neutral-100 pb-4 pt-4 sm:pb-6 sm:pt-5 px-4 sm:px-6">
+      {/* Drawer Action: Language Switcher & Talk To Us */}
+      <div className="mt-2 space-y-3 border-t border-neutral-100 pb-4 pt-4 sm:pb-6 sm:pt-5 px-4 sm:px-6">
+        <LanguageSwitcher variant="mobile" onSelectComplete={onClose} />
         <Link
           href="/contact"
           onClick={onClose}
@@ -1554,17 +1608,20 @@ export default function Header() {
                 </div>
               </nav>
 
-              {/* Talk To Us CTA Button */}
-              <Link
-                href="/contact"
-                className={`shrink-0 cursor-pointer rounded-lg bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-all xl:px-6 ${
-                  isOverlayState
-                    ? "shadow-none hover:bg-blue-700"
-                    : "shadow-lg shadow-blue-100 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-200/50"
-                }`}
-              >
-                Talk To Us
-              </Link>
+              {/* Language Switcher + Talk To Us CTA Button */}
+              <div className="flex items-center gap-3 shrink-0">
+                <LanguageSwitcher isDarkSurface={isDarkSurface} variant="header" />
+                <Link
+                  href="/contact"
+                  className={`shrink-0 cursor-pointer rounded-lg bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-all xl:px-6 ${
+                    isOverlayState
+                      ? "shadow-none hover:bg-blue-700"
+                      : "shadow-lg shadow-blue-100 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-200/50"
+                  }`}
+                >
+                  Talk To Us
+                </Link>
+              </div>
             </div>
 
             {/* Mobile Drawer Trigger */}

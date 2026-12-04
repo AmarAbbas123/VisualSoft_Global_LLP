@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import CapabilitySections from "@/components/CapabilitySections";
 import CapabilityDeliveryInteractivity from "@/components/CapabilityDeliveryInteractivity";
+import VideoAutoplayFix from "@/components/VideoAutoplayFix";
 
 export interface CapabilityData {
   title: string;
@@ -12,6 +13,7 @@ export interface CapabilityData {
   heroEmphasis: string;
   heroDescription: string;
   heroImage: string;
+  heroVideo?: string;
   ctaText: string;
   overviewEyebrow: string;
   overviewTitle: string;
@@ -28,12 +30,13 @@ export interface CapabilityData {
 
 export const capabilitiesData: Record<string, CapabilityData> = {
   "ai-automation": {
-    "title": "AI & Intelligent Automation",
+    "title": "AI Agent Development",
     "subtitle": "AI Automation overview",
     "heroHeadline": "Automation that keeps operations",
     "heroEmphasis": "moving",
     "heroDescription": "AI-assisted workflows reducing repetitive work and improving speed across operations.",
     "heroImage": "/images/capabilities/reference-heroes/ai-automation-hero-reference-v1.webp",
+    "heroVideo": "/video/v2/3.%20AI%20Agent%20Development.mp4",
     "ctaText": "Start a Project",
     "overviewEyebrow": "AI Automation overview",
     "overviewTitle": "Give repetitive work a better route",
@@ -88,73 +91,75 @@ export const capabilitiesData: Record<string, CapabilityData> = {
     ]
   },
   "software-development": {
-    "title": "Software Development",
+    "title": "AI-Enabled Custom Software Development",
     "subtitle": "Software Development overview",
-    "heroHeadline": "Software built around real business",
-    "heroEmphasis": "needs",
-    "heroDescription": "Reliable digital products and systems shaped around operations, users and growth.",
+    "heroHeadline": "AI-Enabled Custom Software",
+    "heroEmphasis": "Development",
+    "heroDescription": "We design, build and support custom software with AI built into the business logic, from internal platforms and customer apps to automation, analytics and intelligent assistants. One engineering team takes you from the first workshop to post-launch support.",
     "heroImage": "/images/capabilities/reference-heroes/software-development-hero-reference-v1.webp",
-    "ctaText": "Start a Project",
-    "overviewEyebrow": "Software Development overview",
-    "overviewTitle": "Turn your ideas into software that works",
-    "overviewDescription": "A product to launch. A system to untangle. A daily task that should take less effort. Start there.",
-    "servicesTitle": "The right shape for your software",
-    "servicesEyebrow": "Software Development capabilities",
+    "heroVideo": "/video/v2/1.%20AI-Enabled%20Custom%20Software%20Development.mp4",
+    "ctaText": "Scope Your AI Software Project",
+    "overviewEyebrow": "Good software shows up in your results",
+    "overviewTitle": "One team from first workshop to post-launch support",
+    "overviewDescription": "Our AI-enabled custom software covers new applications, AI features added to systems you already run, automation, analytics and intelligent assistants. One team handles architecture, development, integration and support—and you own the code.",
+    "servicesTitle": "What our team delivers",
+    "servicesEyebrow": "Capabilities",
     "panels": [
       {
         "number": "01",
-        "title": "Websites & commerce",
-        "description": "Make discovery, buying, and enquiry easier.",
+        "title": "Custom business applications",
+        "description": "Web and mobile software built around workflows off-the-shelf tools can't handle.",
         "items": [
-          "Business websites & landing pages",
-          "Shopify & WordPress development",
-          "E-commerce experiences",
-          "Performance & website migration"
+          "Web & mobile custom applications",
+          "Internal platforms & customer portals",
+          "Workflow-tailored business logic",
+          "Full code & documentation ownership"
         ]
       },
       {
         "number": "02",
-        "title": "Digital products",
-        "description": "Turn a defined customer need into usable software.",
+        "title": "AI integration & automation",
+        "description": "Add prediction, automation or assistants without disrupting operations.",
         "items": [
-          "Web & mobile applications",
-          "MVP & SaaS development",
-          "Customer portals",
-          "Product maintenance"
+          "ERP, CRM & cloud AI integration",
+          "Intelligent workflow automation",
+          "Document handling & automated approvals",
+          "Legacy system AI modernization"
         ]
       },
       {
         "number": "03",
-        "title": "Business systems",
-        "description": "Give teams tools that fit their daily decisions.",
+        "title": "Assistants, ML & vision",
+        "description": "Assistants answering from your files, forecasting models and vision recognition.",
         "items": [
-          "CRM, ERP & HRM systems",
-          "Booking & POS systems",
-          "Learning management platforms",
-          "Admin dashboards"
+          "AI chatbots & intelligent assistants",
+          "Predictive analytics & forecasting ML",
+          "Computer vision & pattern detection",
+          "Role-based access controls"
         ]
       },
       {
         "number": "04",
-        "title": "Integrations & evolution",
-        "description": "Connect systems and keep improving what runs.",
+        "title": "Enterprise AI & retraining",
+        "description": "Modular platforms with model orchestration and post-launch retraining.",
         "items": [
-          "API development",
-          "Third-party integrations",
-          "Application modernization",
-          "Maintenance & support"
+          "Enterprise AI data platforms",
+          "Model orchestration & governance",
+          "Post-launch monitoring & updates",
+          "Continuous model retraining"
         ]
       }
     ]
   },
   "cloud-engineering": {
-    "title": "Cloud Engineering & DevOps",
+    "title": "Cloud Engineering",
     "subtitle": "Cloud Engineering overview",
     "heroHeadline": "Cloud foundations ready for continued",
     "heroEmphasis": "growth",
     "heroDescription": "Secure cloud environments supporting performance, continuity and changing business demands.",
     "heroImage": "/images/capabilities/reference-heroes/cloud-engineering-hero-reference-v1.webp",
-    "ctaText": "Start a Project",
+    "heroVideo": "/video/v2/2.%20AI-Enabled%20Embedded%20System%20Design.mp4",
+    "ctaText": "Plan Your Cloud",
     "overviewEyebrow": "Cloud Engineering overview",
     "overviewTitle": "Know what your platform is standing on",
     "overviewDescription": "Deployment, cost, recovery, and capacity belong in the same conversation. Build the foundation around the workload.",
@@ -207,134 +212,259 @@ export const capabilitiesData: Record<string, CapabilityData> = {
       }
     ]
   },
-  "cybersecurity": {
-    "title": "Cybersecurity & Posture Defense",
-    "subtitle": "Cybersecurity overview",
-    "heroHeadline": "Security built around business",
-    "heroEmphasis": "resilience",
-    "heroDescription": "Reduced digital risk across critical systems, data and everyday operations.",
+  "managed-it-services": {
+    "title": "Managed IT Services",
+    "subtitle": "Managed IT Services overview",
+    "heroHeadline": "Managed IT Services for Reliable",
+    "heroEmphasis": "Operations",
+    "heroDescription": "Comprehensive 24/7 monitoring, responsive helpdesk support, and proactive infrastructure management. We manage your servers, networks, cloud environments, and security architectures so your teams stay productive and focused on core business growth.",
     "heroImage": "/images/capabilities/reference-heroes/cybersecurity-hero-reference-v1.webp",
-    "ctaText": "Start a Project",
-    "overviewEyebrow": "Cybersecurity overview",
-    "overviewTitle": "Turn exposure into an actionable plan",
-    "overviewDescription": "Understand what needs protection, where the gaps are, and which changes deserve attention first.",
-    "servicesTitle": "Security work with a defined scope",
-    "servicesEyebrow": "Cybersecurity capabilities",
+    "heroVideo": "/video/v2/4.%20Managed%20IT%20Services.mp4",
+    "ctaText": "Explore Managed Services",
+    "overviewEyebrow": "Proactive Infrastructure & Support",
+    "overviewTitle": "Keep your systems secure and your teams productive",
+    "overviewDescription": "Delegate the daily complexity of servers, networks, cloud infrastructure, and cybersecurity. Our proactive managed IT operations ensure continuous uptime, rapid issue resolution, and enterprise-grade resilience across your digital environment.",
+    "servicesTitle": "Complete infrastructure & operational care",
+    "servicesEyebrow": "Managed IT capabilities",
     "panels": [
       {
         "number": "01",
-        "title": "Assessment & testing",
-        "description": "Build a clearer view of the agreed attack surface.",
+        "title": "24/7 Monitoring & helpdesk",
+        "description": "Continuous system surveillance and responsive technical assistance for your teams.",
         "items": [
-          "Website security reviews",
-          "Vulnerability assessments",
-          "Web & mobile application testing",
-          "Penetration testing support"
+          "Continuous 24/7 infrastructure monitoring",
+          "Multi-tier helpdesk & ticketing support",
+          "Rapid incident triage & resolution",
+          "Proactive anomaly detection & alerting"
         ]
       },
       {
         "number": "02",
-        "title": "Protection & hardening",
-        "description": "Address weaknesses across the environment.",
+        "title": "Server & network management",
+        "description": "End-to-end administration for corporate servers, networks, and communication links.",
         "items": [
-          "Website hardening",
-          "Malware removal support",
-          "Firewall & DDoS protection support",
-          "Data encryption support"
+          "Dedicated server setup & maintenance",
+          "LAN, WAN, VPN & firewall management",
+          "Network performance & bandwidth tuning",
+          "Patch management & OS updates"
         ]
       },
       {
         "number": "03",
-        "title": "Identity & readiness",
-        "description": "Clarify who has access and who responds.",
+        "title": "Cloud & infrastructure operations",
+        "description": "Scalable multi-cloud governance, migration support, and resource provisioning.",
         "items": [
-          "Access control reviews",
-          "Security monitoring support",
-          "Security awareness support",
-          "Incident response support"
+          "AWS, Azure & multi-cloud administration",
+          "Infrastructure-as-code & automation",
+          "Cloud cost review & resource scaling",
+          "High-availability workload orchestration"
         ]
       },
       {
         "number": "04",
-        "title": "Compliance support",
-        "description": "Support the technical work behind defined obligations.",
+        "title": "Security, backup & recovery",
+        "description": "Multi-layered protection, automated backups, and business continuity planning.",
         "items": [
-          "Compliance scope review",
-          "GDPR support",
-          "HIPAA support where appropriately scoped",
-          "Documentation & evidence support"
+          "Endpoint protection & malware defense",
+          "Automated offsite backups & verification",
+          "Disaster recovery & continuity planning",
+          "Access control reviews & compliance support"
+        ]
+      }
+    ]
+  },
+  "cybersecurity": {
+    "title": "Managed IT Services",
+    "subtitle": "Managed IT Services overview",
+    "heroHeadline": "Managed IT Services for Reliable",
+    "heroEmphasis": "Operations",
+    "heroDescription": "Comprehensive 24/7 monitoring, responsive helpdesk support, and proactive infrastructure management. We manage your servers, networks, cloud environments, and security architectures so your teams stay productive and focused on core business growth.",
+    "heroImage": "/images/capabilities/reference-heroes/cybersecurity-hero-reference-v1.webp",
+    "heroVideo": "/video/v2/4.%20Managed%20IT%20Services.mp4",
+    "ctaText": "Explore Managed Services",
+    "overviewEyebrow": "Proactive Infrastructure & Support",
+    "overviewTitle": "Keep your systems secure and your teams productive",
+    "overviewDescription": "Delegate the daily complexity of servers, networks, cloud infrastructure, and cybersecurity. Our proactive managed IT operations ensure continuous uptime, rapid issue resolution, and enterprise-grade resilience across your digital environment.",
+    "servicesTitle": "Complete infrastructure & operational care",
+    "servicesEyebrow": "Managed IT capabilities",
+    "panels": [
+      {
+        "number": "01",
+        "title": "24/7 Monitoring & helpdesk",
+        "description": "Continuous system surveillance and responsive technical assistance for your teams.",
+        "items": [
+          "Continuous 24/7 infrastructure monitoring",
+          "Multi-tier helpdesk & ticketing support",
+          "Rapid incident triage & resolution",
+          "Proactive anomaly detection & alerting"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Server & network management",
+        "description": "End-to-end administration for corporate servers, networks, and communication links.",
+        "items": [
+          "Dedicated server setup & maintenance",
+          "LAN, WAN, VPN & firewall management",
+          "Network performance & bandwidth tuning",
+          "Patch management & OS updates"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Cloud & infrastructure operations",
+        "description": "Scalable multi-cloud governance, migration support, and resource provisioning.",
+        "items": [
+          "AWS, Azure & multi-cloud administration",
+          "Infrastructure-as-code & automation",
+          "Cloud cost review & resource scaling",
+          "High-availability workload orchestration"
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Security, backup & recovery",
+        "description": "Multi-layered protection, automated backups, and business continuity planning.",
+        "items": [
+          "Endpoint protection & malware defense",
+          "Automated offsite backups & verification",
+          "Disaster recovery & continuity planning",
+          "Access control reviews & compliance support"
+        ]
+      }
+    ]
+  },
+  "data-analytics": {
+    "title": "Data & Analytics",
+    "subtitle": "Data & Analytics overview",
+    "heroHeadline": "Data & Analytics for Intelligent",
+    "heroEmphasis": "Decisions",
+    "heroDescription": "Transform complex data into actionable business intelligence. We design real-time visualization dashboards, integrate multi-source business intelligence architectures, and build predictive machine learning models that empower strategic, confident growth.",
+    "heroImage": "/images/capabilities/reference-heroes/design-hero-reference-v1.webp",
+    "heroVideo": "/video/v2/5.%20Data%20%26%20Analytics.mp4",
+    "ctaText": "Explore Data Solutions",
+    "overviewEyebrow": "Actionable Intelligence & BI",
+    "overviewTitle": "Turn complex data into clear, confident decisions",
+    "overviewDescription": "Fragmented data slows your business down. We integrate data from every source, build intuitive interactive dashboards, and deploy predictive models so your teams can spot opportunities and act in real time.",
+    "servicesTitle": "End-to-end data intelligence & reporting",
+    "servicesEyebrow": "Data & Analytics capabilities",
+    "panels": [
+      {
+        "number": "01",
+        "title": "Data visualization & reporting",
+        "description": "Transform complex data into intuitive, interactive dashboards and real-time KPI reports.",
+        "items": [
+          "Interactive executive dashboards",
+          "Real-time KPI & metric tracking",
+          "Custom visual reporting tools",
+          "Multi-device performance dashboards"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Business Intelligence (BI)",
+        "description": "Unify multi-source operational data into a centralized, single-source-of-truth architecture.",
+        "items": [
+          "Multi-source data warehouse integration",
+          "Enterprise BI architecture setup",
+          "Self-service analytics & reporting",
+          "Automated insight generation"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Predictive analytics & ML",
+        "description": "Harness machine learning and statistical models to forecast trends and anticipate demand.",
+        "items": [
+          "Demand forecasting & trend analysis",
+          "Customer churn & behavior modeling",
+          "Algorithmic risk mitigation",
+          "Predictive business modeling"
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Data pipeline & management",
+        "description": "Clean, structure, and govern data pipelines for reliable, high-integrity analytics.",
+        "items": [
+          "ETL/ELT data pipeline engineering",
+          "Data cleansing, validation & deduplication",
+          "Cloud data warehouse architecture",
+          "Data governance & security compliance"
         ]
       }
     ]
   },
   "design": {
-    "title": "Experience Design & Product UX",
-    "subtitle": "Design overview",
-    "heroHeadline": "Design shaped around people and",
-    "heroEmphasis": "purpose",
-    "heroDescription": "Clear identities and digital experiences created for meaningful interaction and connection.",
+    "title": "Data & Analytics",
+    "subtitle": "Data & Analytics overview",
+    "heroHeadline": "Data & Analytics for Intelligent",
+    "heroEmphasis": "Decisions",
+    "heroDescription": "Transform complex data into actionable business intelligence. We design real-time visualization dashboards, integrate multi-source business intelligence architectures, and build predictive machine learning models that empower strategic, confident growth.",
     "heroImage": "/images/capabilities/reference-heroes/design-hero-reference-v1.webp",
-    "ctaText": "Start a Project",
-    "overviewEyebrow": "Design overview",
-    "overviewTitle": "Make the next interaction feel obvious",
-    "overviewDescription": "A clear identity gets you recognized. A considered experience helps people know what to do next.",
-    "servicesTitle": "Identity and experience, considered together",
-    "servicesEyebrow": "Design capabilities",
+    "heroVideo": "/video/v2/5.%20Data%20%26%20Analytics.mp4",
+    "ctaText": "Explore Data Solutions",
+    "overviewEyebrow": "Actionable Intelligence & BI",
+    "overviewTitle": "Turn complex data into clear, confident decisions",
+    "overviewDescription": "Fragmented data slows your business down. We integrate data from every source, build intuitive interactive dashboards, and deploy predictive models so your teams can spot opportunities and act in real time.",
+    "servicesTitle": "End-to-end data intelligence & reporting",
+    "servicesEyebrow": "Data & Analytics capabilities",
     "panels": [
       {
         "number": "01",
-        "title": "Brand & identity",
-        "description": "Build a visual language people can recognize.",
+        "title": "Data visualization & reporting",
+        "description": "Transform complex data into intuitive, interactive dashboards and real-time KPI reports.",
         "items": [
-          "Logo & visual identity",
-          "Brand guidelines",
-          "Packaging design",
-          "Print & brand collateral"
+          "Interactive executive dashboards",
+          "Real-time KPI & metric tracking",
+          "Custom visual reporting tools",
+          "Multi-device performance dashboards"
         ]
       },
       {
         "number": "02",
-        "title": "Digital experience",
-        "description": "Make products and websites easier to use.",
+        "title": "Business Intelligence (BI)",
+        "description": "Unify multi-source operational data into a centralized, single-source-of-truth architecture.",
         "items": [
-          "UI/UX design",
-          "Website & landing page design",
-          "Mobile & SaaS product design",
-          "Dashboard design"
+          "Multi-source data warehouse integration",
+          "Enterprise BI architecture setup",
+          "Self-service analytics & reporting",
+          "Automated insight generation"
         ]
       },
       {
         "number": "03",
-        "title": "Campaign expression",
-        "description": "Keep the message consistent across channels.",
+        "title": "Predictive analytics & ML",
+        "description": "Harness machine learning and statistical models to forecast trends and anticipate demand.",
         "items": [
-          "Social media creatives",
-          "Advertising creatives",
-          "Motion graphics",
-          "Explainer visuals"
+          "Demand forecasting & trend analysis",
+          "Customer churn & behavior modeling",
+          "Algorithmic risk mitigation",
+          "Predictive business modeling"
         ]
       },
       {
         "number": "04",
-        "title": "Business storytelling",
-        "description": "Give important ideas a clear visual structure.",
+        "title": "Data pipeline & management",
+        "description": "Clean, structure, and govern data pipelines for reliable, high-integrity analytics.",
         "items": [
-          "Pitch decks",
-          "Company profiles",
-          "Presentation design",
-          "Brochures"
+          "ETL/ELT data pipeline engineering",
+          "Data cleansing, validation & deduplication",
+          "Cloud data warehouse architecture",
+          "Data governance & security compliance"
         ]
       }
     ]
   },
   "growth-marketing": {
-    "title": "Growth Marketing & Data Visibility",
+    "title": "Digital Marketing Services",
     "subtitle": "Growth Marketing overview",
     "heroHeadline": "Marketing that connects visibility with",
     "heroEmphasis": "growth",
     "heroDescription": "Search, content and campaigns aligned to improve reach and marketing performance.",
     "heroImage": "/images/capabilities/reference-heroes/growth-marketing-hero-reference-v1.webp",
-    "ctaText": "Start a Project",
+    "heroVideo": "/video/v2/6.%20Digital%20Marketing.mp4",
+    "ctaText": "Accelerate Your Growth",
     "overviewEyebrow": "Growth Marketing overview",
     "overviewTitle": "Give attention somewhere useful to go",
     "overviewDescription": "Search, campaigns, content, and conversion work best when they follow the same customer journey.",
@@ -393,6 +523,76 @@ export const capabilitiesData: Record<string, CapabilityData> = {
 capabilitiesData["cloud-infrastructure"] = capabilitiesData["cloud-engineering"];
 capabilitiesData["cyber-security"] = capabilitiesData["cybersecurity"];
 capabilitiesData["digital-marketing"] = capabilitiesData["growth-marketing"];
+capabilitiesData["digital-marketing-services"] = capabilitiesData["growth-marketing"];
+capabilitiesData["embedded-system-design"] = {
+  title: "AI-Enabled Embedded System Design",
+  subtitle: "Embedded System Design overview",
+  heroHeadline: "AI-Enabled Embedded System Design for",
+  heroEmphasis: "Smarter Devices",
+  heroDescription:
+    "We design embedded systems with intelligence on the device itself. Hardware, firmware, connectivity and edge AI are engineered together, so your product can sense, decide and act in real time, with or without a cloud connection.",
+  heroImage: "/images/capabilities/reference-heroes/cloud-engineering-hero-reference-v1.webp",
+  heroVideo: "/video/v2/2.%20AI-Enabled%20Embedded%20System%20Design.mp4",
+  ctaText: "Discuss Your Device",
+  overviewEyebrow: "Where embedded projects go wrong",
+  overviewTitle: "Three problems we design around",
+  overviewDescription:
+    "Hardware and software built in isolation, code that ignores hardware, and rushed validation. Running AI on the device cuts response time and keeps data local while respecting tight silicon limits.",
+  servicesTitle: "Intelligence where the data is created",
+  servicesEyebrow: "Embedded system services",
+  panels: [
+    {
+      number: "01",
+      title: "Custom firmware & drivers",
+      description: "Write bare-metal and RTOS firmware tailored to your hardware architecture.",
+      items: [
+        "Custom firmware development",
+        "Device driver development",
+        "RTOS integration & porting",
+        "Board support packages & HAL"
+      ]
+    },
+    {
+      number: "02",
+      title: "IoT firmware & connectivity",
+      description: "Enable wireless protocols with secure OTA update capability.",
+      items: [
+        "BLE, Wi-Fi, Zigbee & Matter",
+        "CAN Bus, MODBUS & MQTT",
+        "Secure boot & encrypted comms",
+        "Secure OTA update capability"
+      ]
+    },
+    {
+      number: "03",
+      title: "Embedded AI & edge compute",
+      description: "Deploy ML models on edge devices optimized for power constraints.",
+      items: [
+        "TensorFlow Lite on edge devices",
+        "Real-time sensor monitoring",
+        "Predictive maintenance models",
+        "Smart autonomous machine control"
+      ]
+    },
+    {
+      number: "04",
+      title: "Integration, HIL & lifecycle",
+      description: "Hardware, firmware and AI tested for reliable performance.",
+      items: [
+        "Hardware-in-the-loop (HIL) testing",
+        "Bench & real-condition validation",
+        "System integration & bring-up",
+        "Lifecycle maintenance & updates"
+      ]
+    }
+  ]
+};
+capabilitiesData["ai-enabled-embedded-system-design"] = capabilitiesData["embedded-system-design"];
+capabilitiesData["managed-it-services"] = capabilitiesData["cybersecurity"];
+capabilitiesData["ai-agent-development"] = capabilitiesData["ai-automation"];
+capabilitiesData["data-analytics"] = capabilitiesData["design"];
+capabilitiesData["custom-software-development"] = capabilitiesData["software-development"];
+capabilitiesData["ai-enabled-custom-software-development"] = capabilitiesData["software-development"];
 
 export interface CapabilityDetailPageViewProps {
   slug: string;
@@ -410,17 +610,17 @@ export function CapabilityDetailPageView({
   remainingHtml,
 }: CapabilityDetailPageViewProps) {
   const iconType =
-    _slug === "cloud-engineering" || _slug === "cloud-infrastructure"
+    _slug === "cloud-engineering" || _slug === "cloud-infrastructure" || _slug === "embedded-system-design"
       ? "cloud"
-      : _slug === "cybersecurity" || _slug === "cyber-security"
-      ? "shield"
-      : _slug === "design"
-      ? "layers"
-      : _slug === "growth-marketing" || _slug === "digital-marketing"
-      ? "compass"
-      : _slug === "software-development"
-      ? "code"
-      : "workflow";
+      : _slug === "cybersecurity" || _slug === "cyber-security" || _slug === "managed-it-services"
+        ? "shield"
+        : _slug === "design" || _slug === "data-analytics"
+          ? "layers"
+          : _slug === "growth-marketing" || _slug === "digital-marketing" || _slug === "digital-marketing-services"
+            ? "compass"
+            : _slug === "software-development" || _slug === "custom-software-development" || _slug === "ai-enabled-custom-software-development"
+              ? "code"
+              : "workflow";
 
   return (
     <main
@@ -435,17 +635,39 @@ export function CapabilityDetailPageView({
         style={{ minHeight: "100svh" }}
       >
         <div className="absolute inset-x-0 bottom-0 z-0 overflow-hidden top-0">
-          <Image
-            alt={data.title}
-            src={data.heroImage}
-            fill
-            priority
-            className="object-cover object-[68%_center] sm:object-[70%_center] lg:object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(2,5,8,0.98)_0%,rgba(2,5,8,0.9)_34%,rgba(2,5,8,0.36)_58%,rgba(2,5,8,0.04)_82%)] max-lg:bg-[linear-gradient(180deg,rgba(2,5,8,0.96)_0%,rgba(2,5,8,0.72)_46%,rgba(2,5,8,0.12)_78%)]"
-          />
+          {data.heroVideo ? (
+            <div className="absolute inset-0 h-full w-full overflow-hidden">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              >
+                <source src={data.heroVideo} type="video/mp4" />
+                <source src={decodeURI(data.heroVideo)} type="video/mp4" />
+              </video>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(2,5,8,0.94)_0%,rgba(2,5,8,0.80)_36%,rgba(2,5,8,0.30)_65%,rgba(2,5,8,0.20)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(2,5,8,0.96)_0%,rgba(2,5,8,0.72)_46%,rgba(2,5,8,0.18)_78%)]"
+              />
+            </div>
+          ) : (
+            <>
+              <Image
+                alt={data.title}
+                src={data.heroImage}
+                fill
+                priority
+                className="object-cover object-[68%_center] sm:object-[70%_center] lg:object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(2,5,8,0.98)_0%,rgba(2,5,8,0.9)_34%,rgba(2,5,8,0.36)_58%,rgba(2,5,8,0.04)_82%)] max-lg:bg-[linear-gradient(180deg,rgba(2,5,8,0.96)_0%,rgba(2,5,8,0.72)_46%,rgba(2,5,8,0.12)_78%)]"
+              />
+            </>
+          )}
         </div>
 
         <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -489,6 +711,7 @@ export function CapabilityDetailPageView({
         />
       )}
       <CapabilityDeliveryInteractivity />
+      <VideoAutoplayFix />
     </main>
   );
 }

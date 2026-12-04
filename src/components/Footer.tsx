@@ -27,17 +27,17 @@ const SOCIAL_PROFILES = [
       );
     },
     label: "X",
-    href: "https://x.com/VisualSoftGlobal"
+    href: "#"
   },
   {
     icon: Facebook,
     label: "Facebook",
-    href: "https://web.facebook.com/visualsoftglobal/"
+    href: "#"
   },
   {
     icon: Instagram,
     label: "Instagram",
-    href: "https://www.instagram.com/visualsoftglobal/"
+    href: "#"
   }
 ];
 
@@ -47,12 +47,12 @@ const FOOTER_COLUMNS = [
     title: "Capabilities",
     icon: Terminal,
     links: [
-      { title: "Software Development", path: "/capabilities/software-development" },
-      { title: "Cloud Engineering", path: "/capabilities/cloud-engineering" },
-      { title: "Cybersecurity", path: "/capabilities/cybersecurity" },
-      { title: "Design", path: "/capabilities/design" },
-      { title: "Growth Marketing", path: "/capabilities/growth-marketing" },
-      { title: "AI Automation", path: "/capabilities/ai-automation" }
+      { title: "AI-Enabled Custom Software Development", path: "/capabilities/custom-software-development" },
+      { title: "AI-Enabled Embedded System Design", path: "/capabilities/embedded-system-design" },
+      { title: "AI Agent Development", path: "/capabilities/ai-agent-development" },
+      { title: "Managed IT Services", path: "/capabilities/managed-it-services" },
+      { title: "Data & Analytics", path: "/capabilities/data-analytics" },
+      { title: "Digital Marketing Services", path: "/capabilities/digital-marketing-services" }
     ]
   },
   {
@@ -61,12 +61,12 @@ const FOOTER_COLUMNS = [
     links: [
       { title: "Technology", path: "/industries/technology" },
       { title: "Retail & E-commerce", path: "/industries/retail-e-commerce" },
-      { title: "Restaurants", path: "/industries/restaurants" },
-      { title: "Real Estate", path: "/industries/real-estate" },
-      { title: "Healthcare", path: "/industries/healthcare" },
+      { title: "FinTech", path: "/industries/fintech" },
+      { title: "Transportation", path: "/industries/transportation" },
+      { title: "Surveillance", path: "/industries/surveillance" },
       { title: "Education", path: "/industries/education" },
-      { title: "Hospitality", path: "/industries/hospitality" },
-      { title: "Travel & Tourism", path: "/industries/travel-tourism" }
+      { title: "Manufacturing", path: "/industries/manufacturing" },
+      { title: "Supply Chain", path: "/industries/supply-chain" }
     ]
   },
   {
@@ -80,12 +80,16 @@ const FOOTER_COLUMNS = [
     ]
   },
   {
-    title: "Quick Links",
+    title: "Our Products",
     icon: Layers,
     links: [
-      { title: "Growth Enablement Program", path: "/ecosystem/growth-enablement-program" },
-      { title: "Startup Program", path: "/ecosystem/startup-program" },
-      { title: "NGO Program", path: "/ecosystem/ngo-program" }
+      { title: "Omnia Intelligent Suite", path: "/products/omnia-intelligent-suite" },
+      { title: "Smart Parking Management", path: "/products/omnia-intelligent-suite#features" },
+      { title: "AI Video Surveillance", path: "/products/omnia-intelligent-suite#features" },
+      { title: "Vehicle & Plate Tracking", path: "/products/omnia-intelligent-suite#features" },
+      { title: "Incident & Alarm Alerts", path: "/products/omnia-intelligent-suite#features" },
+      { title: "Unified Command Center", path: "/products/omnia-intelligent-suite#features" },
+      { title: "Facility Intelligence", path: "/products/omnia-intelligent-suite#features" }
     ]
   }
 ];
@@ -101,7 +105,7 @@ export default function Footer() {
               <VisualSoftLogo className="h-11 w-auto max-w-full shrink-0 text-white transition-all" />
             </div>
             <p className="max-w-[290px] text-xs font-light leading-[1.75] text-neutral-400">
-              Rather than managing disconnected agencies, integrate a fully structured, cross-discipline technical department directly into your systems with guaranteed strategic velocity.
+              VisualSoft Global transforms visionary ideas into innovative, high-performance ICT products and enterprise intelligence, delivering mission-critical digital systems backed by over 25 years of proven technical lineage.
             </p>
             <div className="flex items-center gap-3.5 pt-0.5">
               {SOCIAL_PROFILES.map((item) => {
@@ -138,7 +142,7 @@ export default function Footer() {
                 </h2>
                 <ul className="mt-4 space-y-[9px]">
                   {column.links.map((link) => (
-                    <li key={link.path}>
+                    <li key={`${column.title}-${link.title}`}>
                       <Link
                         href={link.path}
                         className="group inline-flex items-center gap-0 text-sm font-light text-[#B8C9BA] transition-all duration-200 hover:translate-x-1 hover:text-[#B7E4FF] focus-visible:translate-x-1 focus-visible:text-[#B7E4FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B7E4FF]"

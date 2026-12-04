@@ -1,6 +1,10 @@
 import { Metadata } from "next";
 import { getPageContent } from "@/lib/html-content";
 import IndustryClientInteractivity from "@/components/IndustryClientInteractivity";
+import VideoAutoplayFix from "@/components/VideoAutoplayFix";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = getPageContent("products/omnia-intelligent-suite");
@@ -22,7 +26,7 @@ export default function OmniaProductPage() {
         dangerouslySetInnerHTML={{ __html: data.contentHtml }}
       />
       <IndustryClientInteractivity />
+      <VideoAutoplayFix />
     </>
   );
 }
-

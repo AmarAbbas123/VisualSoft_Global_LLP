@@ -18,6 +18,30 @@ export function getPageContent(relativePath: string): PageContent {
     cleanKey = "home";
   }
 
+  // Ensure normalized slug names for hero images with spaces exist
+  try {
+    const refDir = path.join(process.cwd(), "public/images/page-heroes/reference-backgrounds");
+    if (fs.existsSync(refDir)) {
+      const srcWorkspace = path.join(refDir, "Modern Developer Office Workspace.png");
+      const targetWorkspace = path.join(refDir, "modern-developer-office-workspace.png");
+      if (fs.existsSync(srcWorkspace) && !fs.existsSync(targetWorkspace)) {
+        fs.copyFileSync(srcWorkspace, targetWorkspace);
+      }
+      const srcSurveillance = path.join(refDir, "Futuristic Parking Garage Surveillance.png");
+      const targetSurveillance = path.join(refDir, "futuristic-parking-garage-surveillance.png");
+      if (fs.existsSync(srcSurveillance) && !fs.existsSync(targetSurveillance)) {
+        fs.copyFileSync(srcSurveillance, targetSurveillance);
+      }
+      const srcContact = path.join(refDir, "contact us.png");
+      const targetContact = path.join(refDir, "contact-us.png");
+      if (fs.existsSync(srcContact) && !fs.existsSync(targetContact)) {
+        fs.copyFileSync(srcContact, targetContact);
+      }
+    }
+  } catch (copyErr) {
+    // Non-blocking
+  }
+
   // First priority: Read from bundled Next.js JSON content
   const contentDir = path.join(process.cwd(), "src/content/pages");
   const jsonPath = path.join(contentDir, `${cleanKey}.json`);
@@ -29,7 +53,43 @@ export function getPageContent(relativePath: string): PageContent {
         data.contentHtml = data.contentHtml
           .replace(/<!--\/?\$[\s\S]*?-->/g, "")
           .replace(/,\s+(\.\.\/)*images\//g, ", /images/")
-          .replace(/(src|srcset)=["'](\.\.\/)*images\//g, '$1="/images/');
+          .replace(/(src|srcset)=["'](\.\.\/)*images\//g, '$1="/images/')
+          .replace(
+            /\/images\/page-heroes\/reference-backgrounds\/(?:Modern(?:%20|\s+)Developer(?:%20|\s+)Office(?:%20|\s+)Workspace)\.png/g,
+            "/images/page-heroes/reference-backgrounds/modern-developer-office-workspace.png"
+          )
+          .replace(
+            /\/images\/page-heroes\/reference-backgrounds\/(?:Futuristic(?:%20|\s+)Parking(?:%20|\s+)Garage(?:%20|\s+)Surveillance)\.png/g,
+            "/images/page-heroes/reference-backgrounds/futuristic-parking-garage-surveillance.png"
+          )
+          .replace(
+            /\/images\/page-heroes\/reference-backgrounds\/(?:contact(?:%20|\s+)us)\.png/g,
+            "/images/page-heroes/reference-backgrounds/contact-us.png"
+          );
+
+        // Duplicate hero section for homepage if requested and not already duplicated
+        if (cleanKey === "home" && !data.contentHtml.includes('id="hero-copy"')) {
+          const heroStartTag = '<section id="hero"';
+          const heroEndTag = "</section>";
+          const startIdx = data.contentHtml.indexOf(heroStartTag);
+          if (startIdx !== -1) {
+            const endIdx = data.contentHtml.indexOf(heroEndTag, startIdx);
+            if (endIdx !== -1) {
+              const heroSection = data.contentHtml.substring(startIdx, endIdx + heroEndTag.length);
+              const duplicateHero = heroSection.replace('id="hero"', 'id="hero-copy"');
+              data.contentHtml =
+                data.contentHtml.slice(0, endIdx + heroEndTag.length) +
+                duplicateHero +
+                data.contentHtml.slice(endIdx + heroEndTag.length);
+
+              try {
+                fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2), "utf-8");
+              } catch (writeErr) {
+                // In-memory duplicate remains active
+              }
+            }
+          }
+        }
       }
       return data;
     } catch (e) {

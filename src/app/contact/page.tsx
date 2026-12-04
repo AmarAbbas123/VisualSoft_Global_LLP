@@ -1,6 +1,9 @@
 import { Metadata } from "next";
 import { getPageContent } from "@/lib/html-content";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata(): Promise<Metadata> {
   const data = getPageContent("contact.html");
   return {
@@ -10,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ContactPage() {
+  // Fresh page content with decreased hero bottom padding
   const data = getPageContent("contact.html");
   return (
     <main

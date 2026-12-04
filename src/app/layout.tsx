@@ -4,13 +4,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ChatBot from "@/components/ChatBot";
+import GoogleTranslateProvider from "@/components/GoogleTranslateProvider";
 
 export const metadata: Metadata = {
   title: "VisualSoft Global | Connected Digital Capabilities",
   description:
     "Strategy, design, engineering, security, growth, and automation brought together through one connected technology partner.",
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/images/logo/visualsoft-icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/images/logo/visualsoft-icon.png",
+    apple: "/images/logo/visualsoft-icon.png",
   },
 };
 
@@ -22,7 +30,20 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/images/logo/visualsoft-icon.png" type="image/png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/images/logo/visualsoft-icon.png" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {/* Preload High-Performance 3D Earth Globe Textures */}
+        <link rel="preload" as="image" href="/models/textures/earth_Diffuse.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/models/planet-clouds.png" type="image/png" />
+        {/* Google Fonts: Plus Jakarta Sans & JetBrains Mono */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        />
         {/* Production Stylesheets */}
         <link rel="stylesheet" href="/css/core-layout.css" />
         <link rel="stylesheet" href="/css/home-gallery.css" />
@@ -35,9 +56,8 @@ export default function RootLayout({
         <link rel="stylesheet" href="/css/company-story.css" />
         <link rel="stylesheet" href="/css/who-we-are.css" />
         <link rel="stylesheet" href="/css/careers.css" />
-        <link rel="stylesheet" href="/css/ecosystem-programs.css" />
         <link rel="stylesheet" href="/css/closing-band.css" />
-        <link rel="stylesheet" href="/css/custom.css" />
+        <link rel="stylesheet" href="/css/custom.css?v=20261110-4" />
       </head>
       <body
         className="bg-white text-slate-900 antialiased selection:bg-[#233DFF] selection:text-white"
@@ -54,7 +74,9 @@ export default function RootLayout({
           {children}
           <Footer />
           <WhatsAppButton />
+          <ChatBot />
           <ConsultationModal />
+          <GoogleTranslateProvider />
         </div>
       </body>
     </html>

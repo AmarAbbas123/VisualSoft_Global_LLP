@@ -2,10 +2,14 @@ import { Metadata } from "next";
 import { getPageContent } from "@/lib/html-content";
 import { HomePageView } from "@/views/HomePageView";
 
+// Hot-reload dynamic revalidation for real-time page updates (animated sticky-wipe testimonials)
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export const metadata: Metadata = {
-  title: "VisualSoft Global | Connected Digital Capabilities",
+  title: "Custom AI Software Development Company | VisualSoft Global",
   description:
-    "Strategy, design, engineering, security, growth, and automation brought together through one connected technology partner.",
+    "VisualSoft Global is a custom AI development company. We build AI software, AI agents and embedded systems for businesses in the USA, UK and UAE.",
 };
 
 export default function HomePage() {
