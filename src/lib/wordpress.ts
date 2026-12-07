@@ -34,6 +34,7 @@ export interface WPYoastHeadJson {
   og_title?: string;
   og_description?: string;
   og_image?: Array<{ url: string; width?: number; height?: number }>;
+  twitter_misc?: Record<string, string>;
 }
 
 export interface WPPost {
@@ -135,7 +136,7 @@ export async function wpRestFetch<T>(
 
   const res = await fetch(url, {
     ...fetchInit,
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(12000),
   });
   if (!res.ok) {
     throw new Error(`WordPress REST request failed (${res.status} ${res.statusText}): ${url}`);
@@ -170,7 +171,7 @@ export async function wpGraphQL<TData = Record<string, unknown>>(
 
   const res = await fetch(url, {
     ...fetchInit,
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(12000),
   });
   if (!res.ok) {
     throw new Error(`WPGraphQL request failed (${res.status} ${res.statusText}): ${url}`);
@@ -192,7 +193,9 @@ export async function getWpPosts(
   options?: WPFetchOptions
 ): Promise<WPPost[]> {
   const qs = new URLSearchParams({
-    _embed: "1",
+    _embed: "wp:featuredmedia,wp:term",
+    _fields:
+      "id,date,modified,slug,status,link,title,excerpt,featured_media,categories,_links,_embedded,yoast_head_json",
     per_page: String(params.perPage ?? 20),
     page: String(params.page ?? 1),
   });
@@ -208,7 +211,10 @@ export async function getWpPostBySlug(
   slug: string,
   options?: WPFetchOptions
 ): Promise<WPPost | null> {
-  const qs = new URLSearchParams({ _embed: "1", slug });
+  const qs = new URLSearchParams({
+    _embed: "wp:featuredmedia,wp:term",
+    slug,
+  });
   const posts = await wpRestFetch<WPPost[]>(`wp/v2/posts?${qs.toString()}`, {
     tags: ["wp-posts", `wp-post-${slug}`],
     ...options,
@@ -263,12 +269,11 @@ export async function safeGetWpPostBySlug(
   options?: WPFetchOptions
 ): Promise<WPPost | null> {
   try {
-    // Check the single deduplicated post list first so SSG/Vercel builds do not
-    // flood the WordPress host with hundreds of concurrent ?slug= requests.
+    // Check the single lightweight list first so we only fetch full post content
+    // when the slug actually exists in WordPress.
     const recentPosts = await getWpPosts({ perPage: 100 }, options);
-    const match = recentPosts.find((p) => p.slug === slug);
-    if (match) return match;
-    if (recentPosts.length < 100) return null;
+    const existsInRecent = recentPosts.some((p) => p.slug === slug);
+    if (!existsInRecent && recentPosts.length < 100) return null;
 
     return await getWpPostBySlug(slug, options);
   } catch (err) {
@@ -307,12 +312,13 @@ export function stripHtml(html: string): string {
 }
 
 export function isDefaultWpSamplePost(post: WPPost): boolean {
+  const bodyText = stripHtml(
+    post.content?.rendered || post.excerpt?.rendered || ""
+  );
   return (
     post.slug === "hello-world" &&
     stripHtml(post.title?.rendered || "").toLowerCase() === "hello world!" &&
-    stripHtml(post.content?.rendered || "").includes(
-      "Welcome to WordPress. This is your first post."
-    )
+    bodyText.includes("Welcome to WordPress. This is your first post.")
   );
 }
 
@@ -371,6 +377,13 @@ export function mapWpPostToPerspectiveItem(
   const title = stripHtml(post.title?.rendered || post.slug);
   const description = stripHtml(post.excerpt?.rendered || post.content?.rendered || "").slice(0, 180);
 
+  const yoastTime = post.yoast_head_json?.twitter_misc?.["Est. reading time"];
+  const time = yoastTime
+    ? yoastTime.replace(/minutes?/i, "min read").trim()
+    : post.content?.rendered
+      ? estimateReadTime(post.content.rendered)
+      : "4 min read";
+
   return {
     id: post.slug,
     topic,
@@ -378,7 +391,7 @@ export function mapWpPostToPerspectiveItem(
     title,
     description,
     date: formatWpDate(post.date),
-    time: estimateReadTime(post.content?.rendered || ""),
+    time,
     image: media?.source_url || "/images/blog/hello-world.png",
     alt: media?.alt_text || title,
     href: `${routePrefix}/${post.slug}`,

@@ -8,6 +8,7 @@ import ChatBot from "@/components/ChatBot";
 import GoogleTranslateProvider from "@/components/GoogleTranslateProvider";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://visualsoft-inc.com"),
   title: "VisualSoft Global | Connected Digital Capabilities",
   description:
     "Strategy, design, engineering, security, growth, and automation brought together through one connected technology partner.",
