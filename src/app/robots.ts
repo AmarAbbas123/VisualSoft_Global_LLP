@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://visual-soft-global-llp.vercel.app"
+).replace(/\/+$/, "");
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -9,6 +13,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://visualsoft-inc.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

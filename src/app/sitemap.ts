@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { getDirectorySlugs } from "@/lib/html-content";
 import { isDefaultWpSamplePost, safeGetWpPosts } from "@/lib/wordpress";
 
-const BASE_URL = "https://visualsoft-inc.com";
+const BASE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://visual-soft-global-llp.vercel.app"
+).replace(/\/+$/, "");
 
 export const revalidate = 3600;
 

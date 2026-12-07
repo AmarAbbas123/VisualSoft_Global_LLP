@@ -2,12 +2,11 @@
  * Headless WordPress client for Next.js (supports both WP REST API and WPGraphQL).
  *
  * Configure WORDPRESS_API_URL in .env.local (local) and Vercel Environment Variables (production):
- * - REST API:  https://grassy-dimgray-tapir-06.hostingersite.com/wp-json
- * - WPGraphQL: https://grassy-dimgray-tapir-06.hostingersite.com/graphql
+ * - REST API:  https://visualsoft-inc.com/wp-json
+ * - WPGraphQL: https://visualsoft-inc.com/graphql
  */
 
-const DEFAULT_WP_API_URL =
-  "https://grassy-dimgray-tapir-06.hostingersite.com/wp-json";
+const DEFAULT_WP_API_URL = "https://visualsoft-inc.com/wp-json";
 
 export function getWordPressApiUrl(): string {
   return (process.env.WORDPRESS_API_URL || DEFAULT_WP_API_URL).replace(/\/+$/, "");

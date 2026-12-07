@@ -7,8 +7,11 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import ChatBot from "@/components/ChatBot";
 import GoogleTranslateProvider from "@/components/GoogleTranslateProvider";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://visual-soft-global-llp.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://visualsoft-inc.com"),
+  metadataBase: new URL(SITE_URL),
   title: "VisualSoft Global | Connected Digital Capabilities",
   description:
     "Strategy, design, engineering, security, growth, and automation brought together through one connected technology partner.",
