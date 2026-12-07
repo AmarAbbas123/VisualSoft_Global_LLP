@@ -7,6 +7,7 @@ export default function ConsultationModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -18,6 +19,7 @@ export default function ConsultationModal() {
   const openModal = () => {
     setIsOpen(true);
     setSubmitted(false);
+    setErrorMsg("");
   };
 
   const closeModal = () => {
@@ -67,14 +69,45 @@ export default function ConsultationModal() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate brief asynchronous processing
-    setTimeout(() => {
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/forms/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: "Consultation Modal",
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          enquiryType: formData.capability,
+          message: formData.message,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(
+          data.error || "Could not send your request. Please try again."
+        );
+      } else {
+        setSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          company: "",
+          capability: "Software Development",
+          message: "",
+        });
+      }
+    } catch {
+      setErrorMsg("Network error while sending your request. Please try again.");
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-    }, 600);
+    }
   };
 
   if (!isOpen) return null;
@@ -211,6 +244,15 @@ export default function ConsultationModal() {
                 className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#233DFF]/30 focus:border-[#233DFF] transition-all placeholder:text-slate-400 text-slate-900 bg-white resize-none"
               />
             </div>
+
+            {errorMsg ? (
+              <p
+                role="alert"
+                className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+              >
+                {errorMsg}
+              </p>
+            ) : null}
 
             <div className="pt-2">
               <button

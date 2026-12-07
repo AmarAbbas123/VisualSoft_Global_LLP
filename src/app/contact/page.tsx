@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { getPageContent } from "@/lib/html-content";
+import StaticFormInteractivity from "@/components/StaticFormInteractivity";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -20,8 +21,10 @@ export default function ContactPage() {
       id="main-content"
       className="site-main flex-grow w-full"
       tabIndex={-1}
-      dangerouslySetInnerHTML={{ __html: data.contentHtml }}
-    />
+    >
+      <div dangerouslySetInnerHTML={{ __html: data.contentHtml }} />
+      <StaticFormInteractivity formKind="contact" />
+    </main>
   );
 }
 
