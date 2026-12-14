@@ -397,20 +397,33 @@ export function mapWpPostToPerspectiveItem(
   };
 }
 
-export function buildWpPostMetadata(wpPost: WPPost): {
-  title: string;
-  description: string;
-} {
+export function buildWpPostMetadata(
+  wpPost: WPPost,
+  canonicalPath?: string
+) {
+  const title =
+    wpPost.yoast_head_json?.title ||
+    `${stripHtml(wpPost.title.rendered)} | VisualSoft Global`;
+  const description =
+    wpPost.yoast_head_json?.description ||
+    stripHtml(wpPost.excerpt.rendered || wpPost.content.rendered).slice(
+      0,
+      155
+    );
+  const ogImage =
+    wpPost.yoast_head_json?.og_image?.[0]?.url ||
+    wpPost._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+
   return {
-    title:
-      wpPost.yoast_head_json?.title ||
-      `${stripHtml(wpPost.title.rendered)} | VisualSoft Global`,
-    description:
-      wpPost.yoast_head_json?.description ||
-      stripHtml(wpPost.excerpt.rendered || wpPost.content.rendered).slice(
-        0,
-        155
-      ),
+    title,
+    description,
+    ...(canonicalPath ? { alternates: { canonical: canonicalPath } } : {}),
+    openGraph: {
+      title: wpPost.yoast_head_json?.og_title || title,
+      description: wpPost.yoast_head_json?.og_description || description,
+      type: "article" as const,
+      ...(ogImage ? { images: [{ url: ogImage }] } : {}),
+    },
   };
 }
 

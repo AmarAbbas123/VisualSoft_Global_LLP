@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://visual-soft-global-llp.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://visualsoft-inc.com"
 ).replace(/\/+$/, "");
 
 export default function robots(): MetadataRoute.Robots {

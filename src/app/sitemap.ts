@@ -3,7 +3,7 @@ import { getDirectorySlugs } from "@/lib/html-content";
 import { isDefaultWpSamplePost, safeGetWpPosts } from "@/lib/wordpress";
 
 const BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://visual-soft-global-llp.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://visualsoft-inc.com"
 ).replace(/\/+$/, "");
 
 export const revalidate = 3600;

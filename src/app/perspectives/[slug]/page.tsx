@@ -29,15 +29,17 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const canonicalPath = `/perspectives/${slug}`;
   const wpPost = await safeGetWpPostBySlug(slug);
   if (wpPost && !isDefaultWpSamplePost(wpPost)) {
-    return buildWpPostMetadata(wpPost);
+    return buildWpPostMetadata(wpPost, canonicalPath);
   }
 
   const data = getPageContent(`perspectives/${slug}`);
   return {
     title: data.title,
     description: data.description,
+    alternates: { canonical: canonicalPath },
   };
 }
 

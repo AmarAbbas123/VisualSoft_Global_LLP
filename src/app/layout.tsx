@@ -8,7 +8,7 @@ import ChatBot from "@/components/ChatBot";
 import GoogleTranslateProvider from "@/components/GoogleTranslateProvider";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://visual-soft-global-llp.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://visualsoft-inc.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

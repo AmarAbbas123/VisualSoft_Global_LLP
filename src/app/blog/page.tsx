@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Blog & Perspectives | VisualSoft Global",
     description:
       "Insights, architectural deep-dives, and strategic perspectives on AI, digital transformation, and modern software engineering.",
+    alternates: { canonical: "/blog" },
   };
 }
 

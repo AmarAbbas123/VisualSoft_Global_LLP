@@ -34,11 +34,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const canonicalSlug = canonicalSlugMap[slug] || slug;
 
+  const preferredCanonicalSlug: Record<string, string> = {
+    "ai-automation": "ai-agent-development",
+    "software-development": "ai-enabled-custom-software-development",
+    "embedded-system-design": "ai-enabled-embedded-system-design",
+    "growth-marketing": "digital-marketing",
+    "design": "data-analytics",
+    "cybersecurity": "managed-it-services",
+  };
+  const canonicalPath = `/capabilities/${preferredCanonicalSlug[canonicalSlug] || canonicalSlug}`;
+
   if (canonicalSlug === "managed-it-services" || canonicalSlug === "cybersecurity") {
     return {
       title: "Managed IT Services | 24/7 IT Support | VisualSoft Global",
       description:
         "Outsourced IT support and managed IT services: 24/7 monitoring, help desk and infrastructure management for growing businesses. Talk to VisualSoft Global.",
+      alternates: { canonical: canonicalPath },
     };
   }
 
@@ -47,6 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "Embedded Software Development Services | VisualSoft Global",
       description:
         "AI-enabled embedded software development services: IoT, edge AI and on-device intelligence for smart, real-time products. Talk to VisualSoft Global.",
+      alternates: { canonical: canonicalPath },
     };
   }
 
@@ -55,6 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "AI Software Development Services | VisualSoft Global",
       description:
         "Custom AI software development services: AI integration, intelligent automation and AI-powered apps built around your business. Talk to VisualSoft Global.",
+      alternates: { canonical: canonicalPath },
     };
   }
 
@@ -63,6 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "Data Analytics Services | VisualSoft Global",
       description:
         "Data analytics services and business intelligence solutions: dashboards, reporting and AI-powered insights for faster decisions. Talk to VisualSoft Global.",
+      alternates: { canonical: canonicalPath },
     };
   }
 
@@ -71,6 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "Digital Marketing Services | VisualSoft Global",
       description:
         "Digital marketing services that bring in qualified leads: SEO, PPC and content marketing for growing businesses. Talk to the VisualSoft Global team.",
+      alternates: { canonical: canonicalPath },
     };
   }
 
@@ -79,6 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: data?.title || fallback?.title || "Capability | VisualSoft Global",
     description: data?.description || fallback?.heroDescription || "",
+    alternates: { canonical: canonicalPath },
   };
 }
 

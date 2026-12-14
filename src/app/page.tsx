@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Custom AI Software Development Company | VisualSoft Global",
   description:
     "VisualSoft Global is a custom AI development company. We build AI software, AI agents and embedded systems for businesses in the USA, UK and UAE.",
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
