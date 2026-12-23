@@ -1,5 +1,7 @@
 import path from "path";
 
+const BLOG_BASE = "/blog";
+
 const wpApiUrl =
   process.env.WORDPRESS_API_URL || "https://cms.visualsoft-inc.com/wp-json";
 let wpEnvHost = "cms.visualsoft-inc.com";
@@ -17,6 +19,24 @@ const wpHosts = Array.from(
     "grassy-dimgray-tapir-06.hostingersite.com",
   ])
 );
+
+const pageRedirects = {
+  "/home": "/",
+  "/services": "/capabilities",
+  "/about-us": "/who-we-are",
+  "/our-team": "/who-we-are",
+  "/career": "/careers",
+  "/contactus": "/contact",
+  "/products": "/products/omnia-intelligent-suite",
+  "/omnia-intelligent-suite": "/products/omnia-intelligent-suite",
+  "/ai-cargo-system": "/industries/supply-chain",
+  "/ai-agent-development": "/capabilities/ai-agent-development",
+  "/ai-enabled-custom-software-development": "/capabilities/custom-software-development",
+  "/ai-enabled-embedded-system-design": "/capabilities/embedded-system-design",
+  "/managed-it-services": "/capabilities/managed-it-services",
+  "/data-analytics": "/capabilities/data-analytics",
+  "/digital-marketing": "/capabilities/digital-marketing-services",
+};
 
 const legacyPostSlugs = [
   "handling-errors-with-error-boundaries-in-react",
@@ -64,24 +84,28 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/home", destination: "/", permanent: true },
-      { source: "/services", destination: "/capabilities", permanent: true },
-      { source: "/about-us", destination: "/who-we-are", permanent: true },
-      { source: "/our-team", destination: "/who-we-are", permanent: true },
-      { source: "/career", destination: "/careers", permanent: true },
-      { source: "/products", destination: "/products/omnia-intelligent-suite", permanent: true },
-      { source: "/ai-cargo-system", destination: "/industries/supply-chain", permanent: true },
-      { source: "/ai-agent-development", destination: "/capabilities/ai-agent-development", permanent: true },
-      { source: "/ai-enabled-custom-software-development", destination: "/capabilities/ai-enabled-custom-software-development", permanent: true },
-      { source: "/ai-enabled-embedded-system-design", destination: "/capabilities/ai-enabled-embedded-system-design", permanent: true },
-      { source: "/managed-it-services", destination: "/capabilities/managed-it-services", permanent: true },
-      { source: "/data-analytics", destination: "/capabilities/data-analytics", permanent: true },
-      { source: "/digital-marketing", destination: "/capabilities/digital-marketing", permanent: true },
-      ...legacyPostSlugs.map((slug) => ({
-        source: `/${slug}`,
-        destination: `/blog/${slug}`,
+      ...Object.entries(pageRedirects).map(([source, destination]) => ({
+        source,
+        destination,
         permanent: true,
       })),
+      ...legacyPostSlugs.map((slug) => ({
+        source: `/${slug}`,
+        destination: `${BLOG_BASE}/${slug}`,
+        permanent: true,
+      })),
+      {
+        source: "/",
+        has: [{ type: "query", key: "page_id", value: "518" }],
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/wp-content/:path*",
+        destination: "https://cms.visualsoft-inc.com/wp-content/:path*",
+        permanent: false,
+      },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
     ];
   },
 };
