@@ -427,6 +427,146 @@ export function buildWpPostMetadata(
   };
 }
 
+export interface WPJobItem {
+  id: number;
+  slug: string;
+  title: string;
+  department: string;
+  type: string;
+  location: string;
+  experience: string;
+  skills: string;
+  description: string;
+  date?: string;
+}
+
+/**
+ * Fetch published jobs from WordPress (`GET /wp-json/visualsoft/v1/jobs`).
+ * Returns `null` if the WordPress endpoint is not installed or unreachable,
+ * allowing callers to fall back to bundled static roles cleanly.
+ */
+export async function safeGetWpJobs(
+  options?: WPFetchOptions
+): Promise<WPJobItem[] | null> {
+  if (isGraphQLEndpoint()) return null;
+  try {
+    const jobs = await wpRestFetch<WPJobItem[]>("visualsoft/v1/jobs", {
+      revalidate: 0,
+      tags: ["wp-jobs"],
+      ...options,
+    });
+    return Array.isArray(jobs) ? jobs : null;
+  } catch (err) {
+    console.warn("[WordPress] Jobs endpoint unavailable:", err);
+    return null;
+  }
+}
+
+export function renderCareersHtmlWithWpJobs(
+  baseHtml: string,
+  wpJobs: WPJobItem[]
+): string {
+  let html = baseHtml;
+
+  const surfaceMarker = '<div class="StorySections_roleSurface__xqXCi">';
+  const surfaceIdx = html.indexOf(surfaceMarker);
+  const firstArticleIdx = html.indexOf(
+    '<article class="StorySections_role___DZRQ">',
+    surfaceIdx
+  );
+  const sectionEndIdx = html.indexOf("</section>", surfaceIdx);
+
+  if (surfaceIdx !== -1 && firstArticleIdx !== -1 && sectionEndIdx !== -1) {
+    const closingDivIdx = html.lastIndexOf("</div>", sectionEndIdx);
+    const outerClosingDivIdx = html.lastIndexOf("</div>", closingDivIdx - 1);
+    const cardsEndIdx = outerClosingDivIdx !== -1 ? outerClosingDivIdx : closingDivIdx;
+
+    if (cardsEndIdx > firstArticleIdx) {
+      let headerBlock = html.slice(surfaceIdx, firstArticleIdx);
+      headerBlock = headerBlock.replace(
+        /(<span class="StorySections_count__mPeph">)\d+(<\/span>)/,
+        `$1${wpJobs.length}$2`
+      );
+
+      const cardsHtml =
+        wpJobs.length === 0
+          ? `<div style="padding:32px 24px;text-align:center;color:#475569;font-size:15px;">No open positions are listed at the moment. You can still register your interest using the form below.</div>`
+          : wpJobs
+              .map((job) => {
+                const title = escapeHtml(job.title || "Open Role");
+                const dept = escapeHtml(job.department || "Engineering");
+                const type = escapeHtml(job.type || "Full-Time");
+                const desc = escapeHtml(job.description || "");
+                const location = escapeHtml(job.location || "Rawalpindi - OnSite");
+                const experience = escapeHtml(job.experience || "Flexible");
+                const skills = escapeHtml(job.skills || "See role description");
+
+                return `
+<article class="StorySections_role___DZRQ" data-job-title="${title}">
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#233dff;background:rgba(35,61,255,0.08);padding:4px 10px;border-radius:4px;">${dept}</span>
+      <span style="font-size:12px;color:#64748b;font-weight:500;">${type}</span>
+    </div>
+    <h3 style="margin:0 0 10px 0;font-size:22px;font-weight:600;color:#0f172a;">${title}</h3>
+    ${desc ? `<p style="margin:0;font-size:14px;line-height:1.65;color:#475569;max-width:680px;">${desc}</p>` : ""}
+    <dl>
+      <div><dt>Location</dt><dd>${location}</dd></div>
+      <div><dt>Experience</dt><dd>${experience}</dd></div>
+      <div><dt>Key Skills</dt><dd>${skills}</dd></div>
+    </dl>
+  </div>
+  <div style="flex-shrink:0;">
+    <a class="StorySections_button__3PAla" href="#stay-connected" data-apply-role="${title}" aria-label="Apply for ${title}">
+      <span>Apply for Role</span>
+      <svg aria-hidden="true" class="lucide lucide-arrow-up-right" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+    </a>
+  </div>
+</article>`;
+              })
+              .join("\n");
+
+      html =
+        html.slice(0, surfaceIdx) +
+        headerBlock +
+        cardsHtml +
+        html.slice(cardsEndIdx);
+    }
+  }
+
+  // Update the "Area of interest" select options to include published WordPress jobs
+  const selectStart = html.indexOf('<select name="discipline"');
+  if (selectStart !== -1) {
+    const selectOpenEnd = html.indexOf(">", selectStart) + 1;
+    const selectClose = html.indexOf("</select>", selectOpenEnd);
+    if (selectClose !== -1) {
+      const jobOptions = wpJobs
+        .map((j) => {
+          const safeTitle = escapeHtml(j.title || "");
+          return safeTitle
+            ? `<option value="${safeTitle}">${safeTitle}</option>`
+            : "";
+        })
+        .join("");
+
+      const defaultOptions =
+        '<option disabled="" selected="" value="">Select a discipline or role</option>' +
+        jobOptions +
+        '<option value="Engineering">Other - Engineering</option>' +
+        '<option value="Design">Other - Design</option>' +
+        '<option value="Strategy &amp; Growth">Other - Strategy &amp; Growth</option>' +
+        '<option value="Operations">Other - Operations</option>';
+
+      html =
+        html.slice(0, selectOpenEnd) +
+        defaultOptions +
+        html.slice(selectClose);
+    }
+  }
+
+  return html;
+}
+
 export function escapeHtml(str: string): string {
   return str
     .replace(/&/g, "&amp;")

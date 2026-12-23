@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
 
   revalidatePath("/blog");
   revalidatePath("/perspectives");
+  revalidatePath("/careers");
   if (slug) {
     revalidatePath(`/blog/${slug}`);
     revalidatePath(`/perspectives/${slug}`);
@@ -43,6 +44,7 @@ export async function POST(req: NextRequest) {
     paths: [
       "/blog",
       "/perspectives",
+      "/careers",
       ...(slug ? [`/blog/${slug}`, `/perspectives/${slug}`] : []),
     ],
     timestamp: new Date().toISOString(),

@@ -50,6 +50,39 @@ export default function StaticFormInteractivity({
     const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
 
+    // When clicking "Apply for Role" on Careers page, pre-select that role in the form
+    const handleApplyClick = (e: Event) => {
+      if (formKind !== "careers") return;
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+        "a[href='#stay-connected']"
+      );
+      if (!target) return;
+
+      const roleFromAttr = target.getAttribute("data-apply-role");
+      const roleFromCard = target
+        .closest("article")
+        ?.querySelector("h3")
+        ?.textContent?.trim();
+      const desiredRole = roleFromAttr || roleFromCard || "";
+      if (!desiredRole) return;
+
+      const select = form.querySelector<HTMLSelectElement>('select[name="discipline"]');
+      if (!select) return;
+
+      const matchingOption = Array.from(select.options).find(
+        (opt) =>
+          opt.value.toLowerCase() === desiredRole.toLowerCase() ||
+          desiredRole.toLowerCase().includes(opt.value.toLowerCase())
+      );
+      if (matchingOption && matchingOption.value) {
+        select.value = matchingOption.value;
+      }
+    };
+
+    if (formKind === "careers") {
+      document.addEventListener("click", handleApplyClick);
+    }
+
     const handleSubmit = async (e: Event) => {
       e.preventDefault();
 
@@ -187,6 +220,9 @@ export default function StaticFormInteractivity({
     form.addEventListener("submit", handleSubmit);
     return () => {
       form.removeEventListener("submit", handleSubmit);
+      if (formKind === "careers") {
+        document.removeEventListener("click", handleApplyClick);
+      }
     };
   }, [formKind]);
 
